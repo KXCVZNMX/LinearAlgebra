@@ -4,6 +4,7 @@
 use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 /// A 2-dimensional vector using single precision floating point numbers
+#[derive(Debug)]
 pub struct Vec2 {
     i: f64,
     j: f64,
