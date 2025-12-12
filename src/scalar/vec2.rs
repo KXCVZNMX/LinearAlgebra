@@ -1,43 +1,118 @@
+//! This module provides a 2-dimensional vector named `Vec2` and its helper structs `UnitVec2`
+//! and `Transform2`
+
 use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
+/// A 2-dimensional vector using single precision floating point numbers
 pub struct Vec2 {
-    i: f32,
-    j: f32,
+    i: f64,
+    j: f64,
 }
 
+/// A 2-dimensional _unit_ vector using single precision floating point numbers
+///
+/// # Invariants
+///
+/// This struct promises the magnitude of the vector would be _1 ± `f64::EPSILON`_, unless initialised
+/// with `UnitVec2::new_unchecked()`
+///
+/// ```
+/// # use crate::vec_n::scalar::vec2::UnitVec2;
+/// let uv = UnitVec2::new(13f64, 20f64).unwrap();
+/// let norm = (uv.i().powi(2) + uv.j().powi(2)).sqrt(); // √(i^2 + j^2)
+/// assert!((norm - 1f64).abs() <= f64::EPSILON);
+/// ```
 pub struct UnitVec2 {
-    i: f32,
-    j: f32,
+    i: f64,
+    j: f64,
 }
 
-pub struct Transform2(((f32, f32), (f32, f32)));
+/// A 2x2 transformation matrix consisting of a 4 single precision floating
+/// point numbers
+///
+/// # Layout
+///
+///     (a1, a2)
+///
+///     (b1, b2)
+pub struct Transform2(((f64, f64), (f64, f64)));
 
 impl Vec2 {
-    pub const fn new(i: f32, j: f32) -> Self {
+    /// Creates a new 2-dimensional vector
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::new(1f64, 2f64);
+    /// assert_eq!(v.i(), 1f64);
+    /// assert_eq!(v.j(), 2f64);
+    /// ```
+    pub const fn new(i: f64, j: f64) -> Self {
         Self { i, j }
     }
 
+    /// Creates a new 2-dimensional vector of 0 magnitude
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::zero();
+    /// assert_eq!(v.i(), 0f64);
+    /// assert_eq!(v.j(), 0f64);
+    /// assert_eq!(v.norm_sq(), 0f64);
+    /// ```
     pub const fn zero() -> Self {
-        Self { i: 0f32, j: 0f32 }
+        Self { i: 0f64, j: 0f64 }
     }
 
+    /// Creates a new 2-dimensional vector of which both components are of magnitude 1
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::one();
+    /// assert_eq!(v.i(), 1f64);
+    /// assert_eq!(v.j(), 1f64);
+    /// assert_eq!(v.norm_sq(), 2f64);
+    /// ```
     pub const fn one() -> Self {
-        Self { i: 1f32, j: 1f32 }
+        Self { i: 1f64, j: 1f64 }
     }
 
-    pub const fn i(&self) -> f32 {
+    /// Returns the _i_-component of the vector
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::new(10f64, 0f64);
+    /// assert_eq!(v.i(), 10f64);
+    /// ```
+    pub const fn i(&self) -> f64 {
         self.i
     }
 
-    pub const fn j(&self) -> f32 {
+    /// Returns the _j_-component of the vector
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::new(0f64, 10f64);
+    /// assert_eq!(v.j(), 10f64);
+    /// ```
+    pub const fn j(&self) -> f64 {
         self.j
     }
 
-    pub fn norm(&self) -> f32 {
-        f32::sqrt(self.i.mul_add(self.i, self.j * self.j))
+    pub fn norm(&self) -> f64 {
+        f64::sqrt(self.i.mul_add(self.i, self.j * self.j))
     }
 
-    pub const fn norm_sq(&self) -> f32 {
+    pub const fn norm_sq(&self) -> f64 {
         self.i * self.i + self.j * self.j
     }
 
@@ -45,28 +120,28 @@ impl Vec2 {
         UnitVec2::new(self.i, self.j)
     }
 
-    pub const fn dot(&self, rhs: &Vec2) -> f32 {
+    pub const fn dot(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.i + self.j * rhs.j
     }
 
-    pub const fn cross(&self, rhs: &Vec2) -> f32 {
+    pub const fn cross(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.j - self.j * rhs.i
     }
 
-    pub fn angle(&self, rhs: &Vec2) -> Option<f32> {
+    pub fn angle(&self, rhs: &Vec2) -> Option<f64> {
         let denom_sq = self.norm_sq() * rhs.norm_sq();
-        if denom_sq == 0f32 {
+        if denom_sq == 0f64 {
             None
         } else {
-            Some(f32::acos(
-                (self.dot(rhs) / denom_sq.sqrt()).clamp(-1f32, 1f32),
+            Some(f64::acos(
+                (self.dot(rhs) / denom_sq.sqrt()).clamp(-1f64, 1f64),
             ))
         }
     }
 
-    pub fn scalar_proj(&self, rhs: &Vec2) -> Option<f32> {
+    pub fn scalar_proj(&self, rhs: &Vec2) -> Option<f64> {
         let norm_sq = rhs.norm_sq();
-        if norm_sq == 0f32 {
+        if norm_sq == 0f64 {
             None
         } else {
             Some(self.dot(rhs) / norm_sq.sqrt())
@@ -75,7 +150,7 @@ impl Vec2 {
 
     pub const fn vector_proj(&self, rhs: &Vec2) -> Option<Vec2> {
         let norm_sq = rhs.norm_sq();
-        if norm_sq == 0f32 {
+        if norm_sq == 0f64 {
             None
         } else {
             Some((self.dot(rhs) / norm_sq) * rhs)
@@ -90,15 +165,15 @@ impl Vec2 {
         }
     }
 
-    pub const fn lerp(&self, rhs: &Vec2, t: f32) -> Vec2 {
-        (1f32 - t) * self + t * rhs
+    pub const fn lerp(&self, rhs: &Vec2, t: f64) -> Vec2 {
+        (1f64 - t) * self + t * rhs
     }
 
-    pub fn rot(&self, th: &f32) -> Vec2 {
+    pub fn rot(&self, th: &f64) -> Vec2 {
         Transform2::rot(th) * self
     }
 
-    pub fn reflect(&self, th: &f32) -> Vec2 {
+    pub fn reflect(&self, th: &f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
 
@@ -120,12 +195,12 @@ impl Vec2 {
 }
 
 impl UnitVec2 {
-    pub fn new(i: f32, j: f32) -> Option<Self> {
-        let norm = f32::sqrt(i.mul_add(i, j * j));
-        if (i == 0f32 && j == 0f32) || norm < 1f32 {
+    pub fn new(i: f64, j: f64) -> Option<Self> {
+        let norm = f64::sqrt(i.mul_add(i, j * j));
+        if (i == 0f64 && j == 0f64) || norm < 1f64 {
             None
         } else {
-            let inv = 1f32 / norm;
+            let inv = 1f64 / norm;
             Some(Self {
                 i: i * inv,
                 j: j * inv,
@@ -133,24 +208,24 @@ impl UnitVec2 {
         }
     }
 
-    pub const fn i(&self) -> f32 {
+    pub const fn i(&self) -> f64 {
         self.i
     }
 
-    pub const fn j(&self) -> f32 {
+    pub const fn j(&self) -> f64 {
         self.j
     }
 
-    pub const fn new_unchecked(i: f32, j: f32) -> Self {
+    pub const fn new_unchecked(i: f64, j: f64) -> Self {
         Self { i, j }
     }
 
     pub const fn unit_i() -> Self {
-        Self::new_unchecked(1f32, 0f32)
+        Self::new_unchecked(1f64, 0f64)
     }
 
     pub const fn unit_j() -> Self {
-        Self::new_unchecked(0f32, 1f32)
+        Self::new_unchecked(0f64, 1f64)
     }
 
     pub const fn as_vec2(&self) -> Vec2 {
@@ -159,46 +234,46 @@ impl UnitVec2 {
 }
 
 impl Transform2 {
-    pub const fn new(a1: f32, a2: f32, b1: f32, b2: f32) -> Self {
+    pub const fn new(a1: f64, a2: f64, b1: f64, b2: f64) -> Self {
         Self {
             0: ((a1, a2), (b1, b2)),
         }
     }
 
-    pub fn rot(th: &f32) -> Self {
+    pub fn rot(th: &f64) -> Self {
         let cos_th = th.cos();
         let sin_th = th.sin();
         Self::new(cos_th, -sin_th, sin_th, cos_th)
     }
 
-    pub fn reflect(th: &f32) -> Self {
-        let cos_2th = (th * 2f32).cos();
-        let sin_2th = (th * 2f32).sin();
+    pub fn reflect(th: &f64) -> Self {
+        let cos_2th = (th * 2f64).cos();
+        let sin_2th = (th * 2f64).sin();
         Self::new(cos_2th, sin_2th, sin_2th, -cos_2th)
     }
 
     pub const fn reflect_x() -> Self {
-        Self::new(1f32, 0f32, 0f32, -1f32)
+        Self::new(1f64, 0f64, 0f64, -1f64)
     }
 
     pub const fn reflect_y() -> Self {
-        Self::new(-1f32, 0f32, 0f32, 1f32)
+        Self::new(-1f64, 0f64, 0f64, 1f64)
     }
 
     pub const fn reflect_y_x() -> Self {
-        Self::new(0f32, 1f32, 1f32, 0f32)
+        Self::new(0f64, 1f64, 1f64, 0f64)
     }
 
     pub const fn reflect_y_neg_x() -> Self {
-        Self::new(0f32, -1f32, -1f32, 0f32)
+        Self::new(0f64, -1f64, -1f64, 0f64)
     }
 
-    pub const fn dilate(x: f32, y: f32) -> Self {
-        Self::new(y, 0f32, 0f32, x)
+    pub const fn dilate(x: f64, y: f64) -> Self {
+        Self::new(y, 0f64, 0f64, x)
     }
 
-    pub const fn shear(x: f32, y: f32) -> Self {
-        Self::new(1f32, x, y, 1f32)
+    pub const fn shear(x: f64, y: f64) -> Self {
+        Self::new(1f64, x, y, 1f64)
     }
 }
 
@@ -216,8 +291,8 @@ impl From<UnitVec2> for Vec2 {
     }
 }
 
-impl From<[f32; 2]> for Vec2 {
-    fn from(value: [f32; 2]) -> Self {
+impl From<[f64; 2]> for Vec2 {
+    fn from(value: [f64; 2]) -> Self {
         Self::new(value[0], value[1])
     }
 }
@@ -270,15 +345,15 @@ impl const Neg for &Vec2 {
     }
 }
 
-impl const Mul<f32> for Vec2 {
+impl const Mul<f64> for Vec2 {
     type Output = Vec2;
 
-    fn mul(self, rhs: f32) -> Self::Output {
+    fn mul(self, rhs: f64) -> Self::Output {
         Vec2::new(self.i * rhs, self.j * rhs)
     }
 }
 
-impl const Mul<Vec2> for f32 {
+impl const Mul<Vec2> for f64 {
     type Output = Vec2;
 
     fn mul(self, rhs: Vec2) -> Self::Output {
@@ -286,7 +361,7 @@ impl const Mul<Vec2> for f32 {
     }
 }
 
-impl const Mul<&Vec2> for f32 {
+impl const Mul<&Vec2> for f64 {
     type Output = Vec2;
 
     fn mul(self, rhs: &Vec2) -> Self::Output {
@@ -305,11 +380,11 @@ impl const Mul<&Vec2> for Transform2 {
     }
 }
 
-impl const Div<f32> for Vec2 {
+impl const Div<f64> for Vec2 {
     type Output = Vec2;
 
-    fn div(self, rhs: f32) -> Self::Output {
-        let inv_rhs = 1f32 / rhs;
+    fn div(self, rhs: f64) -> Self::Output {
+        let inv_rhs = 1f64 / rhs;
         Vec2::new(self.i * inv_rhs, self.j * inv_rhs)
     }
 }
@@ -326,14 +401,14 @@ impl const SubAssign for Vec2 {
     }
 }
 
-impl const MulAssign<f32> for Vec2 {
-    fn mul_assign(&mut self, rhs: f32) {
+impl const MulAssign<f64> for Vec2 {
+    fn mul_assign(&mut self, rhs: f64) {
         *self = Self::new(self.i * rhs, self.j * rhs)
     }
 }
 
-impl const DivAssign<f32> for Vec2 {
-    fn div_assign(&mut self, rhs: f32) {
+impl const DivAssign<f64> for Vec2 {
+    fn div_assign(&mut self, rhs: f64) {
         *self = Self::new(self.i / rhs, self.j / rhs)
     }
 }
