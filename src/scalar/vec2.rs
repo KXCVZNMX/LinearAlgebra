@@ -209,7 +209,7 @@ impl UnitVec2 {
         if i == 0.0 && j == 0.0 {
             None
         } else {
-            let inv = 1.0 / norm;
+            let inv = 1.0 / f64::sqrt(i.mul_add(i, j * j));
             Some(Self {
                 i: i * inv,
                 j: j * inv,
