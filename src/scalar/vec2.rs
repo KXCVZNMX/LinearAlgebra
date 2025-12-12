@@ -121,7 +121,8 @@ impl Vec2 {
 
 impl UnitVec2 {
     pub fn new(i: f32, j: f32) -> Option<Self> {
-        if i == 0f32 && j == 0f32 {
+        let norm = f32::sqrt(i.mul_add(i, j * j));
+        if (i == 0f32 && j == 0f32) || norm < 1f32 {
             None
         } else {
             let inv = 1f32 / f32::sqrt(i.mul_add(i, j * j));
