@@ -18,9 +18,9 @@ pub struct Vec2 {
 ///
 /// ```
 /// # use crate::vec_n::scalar::vec2::UnitVec2;
-/// let uv = UnitVec2::new(13f64, 20f64).unwrap();
+/// let uv = UnitVec2::new(13.0, 20.0).unwrap();
 /// let norm = (uv.i().powi(2) + uv.j().powi(2)).sqrt(); // √(i^2 + j^2)
-/// assert!((norm - 1f64).abs() <= f64::EPSILON);
+/// assert!((norm - 1.0).abs() <= f64::EPSILON);
 /// ```
 pub struct UnitVec2 {
     i: f64,
@@ -44,9 +44,9 @@ impl Vec2 {
     ///
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
-    /// let v = Vec2::new(1f64, 2f64);
-    /// assert_eq!(v.i(), 1f64);
-    /// assert_eq!(v.j(), 2f64);
+    /// let v = Vec2::new(1.0, 2.0);
+    /// assert_eq!(v.i(), 1.0);
+    /// assert_eq!(v.j(), 2.0);
     /// ```
     pub const fn new(i: f64, j: f64) -> Self {
         Self { i, j }
@@ -59,12 +59,12 @@ impl Vec2 {
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
     /// let v = Vec2::zero();
-    /// assert_eq!(v.i(), 0f64);
-    /// assert_eq!(v.j(), 0f64);
-    /// assert_eq!(v.norm_sq(), 0f64);
+    /// assert_eq!(v.i(), 0.0);
+    /// assert_eq!(v.j(), 0.0);
+    /// assert_eq!(v.norm_sq(), 0.0);
     /// ```
     pub const fn zero() -> Self {
-        Self { i: 0f64, j: 0f64 }
+        Self { i: 0.0, j: 0.0 }
     }
 
     /// Creates a new 2-dimensional vector of which both components are of magnitude 1
@@ -74,12 +74,12 @@ impl Vec2 {
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
     /// let v = Vec2::one();
-    /// assert_eq!(v.i(), 1f64);
-    /// assert_eq!(v.j(), 1f64);
-    /// assert_eq!(v.norm_sq(), 2f64);
+    /// assert_eq!(v.i(), 1.0);
+    /// assert_eq!(v.j(), 1.0);
+    /// assert_eq!(v.norm_sq(), 2.0);
     /// ```
     pub const fn one() -> Self {
-        Self { i: 1f64, j: 1f64 }
+        Self { i: 1.0, j: 1.0 }
     }
 
     /// Returns the _i_-component of the vector
@@ -88,8 +88,8 @@ impl Vec2 {
     ///
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
-    /// let v = Vec2::new(10f64, 0f64);
-    /// assert_eq!(v.i(), 10f64);
+    /// let v = Vec2::new(10.0, 0.0);
+    /// assert_eq!(v.i(), 10.0);
     /// ```
     pub const fn i(&self) -> f64 {
         self.i
@@ -101,13 +101,23 @@ impl Vec2 {
     ///
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
-    /// let v = Vec2::new(0f64, 10f64);
-    /// assert_eq!(v.j(), 10f64);
+    /// let v = Vec2::new(0.0, 10.0);
+    /// assert_eq!(v.j(), 10.0);
     /// ```
     pub const fn j(&self) -> f64 {
         self.j
     }
 
+    /// Returns the magnitude of the vector
+    /// 
+    /// This value should always be greater or equal to 0
+    /// 
+    /// # Example
+    /// 
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::new(1.0, 1.0)
+    /// ```
     pub fn norm(&self) -> f64 {
         f64::sqrt(self.i.mul_add(self.i, self.j * self.j))
     }
@@ -130,18 +140,18 @@ impl Vec2 {
 
     pub fn angle(&self, rhs: &Vec2) -> Option<f64> {
         let denom_sq = self.norm_sq() * rhs.norm_sq();
-        if denom_sq == 0f64 {
+        if denom_sq == 0.0 {
             None
         } else {
             Some(f64::acos(
-                (self.dot(rhs) / denom_sq.sqrt()).clamp(-1f64, 1f64),
+                (self.dot(rhs) / denom_sq.sqrt()).clamp(-1.0, 1.0),
             ))
         }
     }
 
     pub fn scalar_proj(&self, rhs: &Vec2) -> Option<f64> {
         let norm_sq = rhs.norm_sq();
-        if norm_sq == 0f64 {
+        if norm_sq == 0.0 {
             None
         } else {
             Some(self.dot(rhs) / norm_sq.sqrt())
@@ -150,7 +160,7 @@ impl Vec2 {
 
     pub const fn vector_proj(&self, rhs: &Vec2) -> Option<Vec2> {
         let norm_sq = rhs.norm_sq();
-        if norm_sq == 0f64 {
+        if norm_sq == 0.0 {
             None
         } else {
             Some((self.dot(rhs) / norm_sq) * rhs)
@@ -166,7 +176,7 @@ impl Vec2 {
     }
 
     pub const fn lerp(&self, rhs: &Vec2, t: f64) -> Vec2 {
-        (1f64 - t) * self + t * rhs
+        (1.0 - t) * self + t * rhs
     }
 
     pub fn rot(&self, th: &f64) -> Vec2 {
@@ -197,10 +207,10 @@ impl Vec2 {
 impl UnitVec2 {
     pub fn new(i: f64, j: f64) -> Option<Self> {
         let norm = f64::sqrt(i.mul_add(i, j * j));
-        if (i == 0f64 && j == 0f64) || norm < 1f64 {
+        if (i == 0.0 && j == 0.0) || norm < 1.0 {
             None
         } else {
-            let inv = 1f64 / norm;
+            let inv = 1.0 / norm;
             Some(Self {
                 i: i * inv,
                 j: j * inv,
@@ -221,11 +231,11 @@ impl UnitVec2 {
     }
 
     pub const fn unit_i() -> Self {
-        Self::new_unchecked(1f64, 0f64)
+        Self::new_unchecked(1.0, 0.0)
     }
 
     pub const fn unit_j() -> Self {
-        Self::new_unchecked(0f64, 1f64)
+        Self::new_unchecked(0.0, 1.0)
     }
 
     pub const fn as_vec2(&self) -> Vec2 {
@@ -247,33 +257,33 @@ impl Transform2 {
     }
 
     pub fn reflect(th: &f64) -> Self {
-        let cos_2th = (th * 2f64).cos();
-        let sin_2th = (th * 2f64).sin();
+        let cos_2th = (th * 2.0).cos();
+        let sin_2th = (th * 2.0).sin();
         Self::new(cos_2th, sin_2th, sin_2th, -cos_2th)
     }
 
     pub const fn reflect_x() -> Self {
-        Self::new(1f64, 0f64, 0f64, -1f64)
+        Self::new(1.0, 0.0, 0.0, -1.0)
     }
 
     pub const fn reflect_y() -> Self {
-        Self::new(-1f64, 0f64, 0f64, 1f64)
+        Self::new(-1.0, 0.0, 0.0, 1.0)
     }
 
     pub const fn reflect_y_x() -> Self {
-        Self::new(0f64, 1f64, 1f64, 0f64)
+        Self::new(0.0, 1.0, 1.0, 0.0)
     }
 
     pub const fn reflect_y_neg_x() -> Self {
-        Self::new(0f64, -1f64, -1f64, 0f64)
+        Self::new(0.0, -1.0, -1.0, 0.0)
     }
 
     pub const fn dilate(x: f64, y: f64) -> Self {
-        Self::new(y, 0f64, 0f64, x)
+        Self::new(y, 0.0, 0.0, x)
     }
 
     pub const fn shear(x: f64, y: f64) -> Self {
-        Self::new(1f64, x, y, 1f64)
+        Self::new(1.0, x, y, 1.0)
     }
 }
 
@@ -384,7 +394,7 @@ impl const Div<f64> for Vec2 {
     type Output = Vec2;
 
     fn div(self, rhs: f64) -> Self::Output {
-        let inv_rhs = 1f64 / rhs;
+        let inv_rhs = 1.0 / rhs;
         Vec2::new(self.i * inv_rhs, self.j * inv_rhs)
     }
 }
