@@ -206,8 +206,7 @@ impl Vec2 {
 
 impl UnitVec2 {
     pub fn new(i: f64, j: f64) -> Option<Self> {
-        let norm = f64::sqrt(i.mul_add(i, j * j));
-        if (i == 0.0 && j == 0.0) || norm < 1.0 {
+        if i == 0.0 && j == 0.0 {
             None
         } else {
             let inv = 1.0 / norm;
