@@ -35,6 +35,7 @@ pub struct UnitVec2 {
 /// (a1, a2)
 ///
 /// (b1, b2)
+#[derive(Debug)]
 pub struct Transform2(((f64, f64), (f64, f64)));
 
 impl Vec2 {
