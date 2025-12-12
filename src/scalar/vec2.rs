@@ -258,6 +258,89 @@ impl Transform2 {
         Self::new(cos_th, -sin_th, sin_th, cos_th)
     }
 
+    pub fn rot30() -> Self {
+        let cos_30 = 3.0_f64.sqrt() / 2.0;
+        let sin_30 = 1.0_f64 / 2.0;
+        Self::new(cos_30, -sin_30, sin_30, cos_30)
+    }
+
+    pub fn rot45() -> Self {
+        let ang_45 = 2_f64.sqrt() / 2.0;
+        Self::new(ang_45, -ang_45, ang_45, ang_45)
+    }
+
+    pub fn rot60() -> Self {
+        let sin_60 = 3.0_f64.sqrt() / 2.0;
+        let cos_60 = 1.0_f64 / 2.0;
+        Self::new(cos_60, -sin_60, sin_60, cos_60)
+    }
+
+    pub const fn rot90() -> Self {
+        Self::new(0.0, -1.0, 1.0, 0.0)
+    }
+
+    pub fn rot120() -> Self {
+        let sin_120 = 3.0_f64.sqrt() / 2.0;
+        let cos_120 = -(1.0_f64 / 2.0);
+        Self::new(cos_120, -sin_120, sin_120, cos_120)
+    }
+
+    pub fn rot135() -> Self {
+        let sin_135 = 2_f64.sqrt() / 2.0;
+        let cos_135 = -(2_f64.sqrt() / 2.0);
+        Self::new(cos_135, -sin_135, sin_135, cos_135)
+    }
+
+    pub fn rot150() -> Self {
+        let cos_150 = -(3.0_f64.sqrt() / 2.0);
+        let sin_150 = 1.0_f64 / 2.0;
+        Self::new(cos_150, -sin_150, sin_150, cos_150)
+    }
+
+    pub const fn rot180() -> Self {
+        Self::new(-1.0, 0.0, 0.0, -1.0)
+    }
+
+    pub fn rot210() -> Self {
+        let cos_210 = -(3.0_f64.sqrt() / 2.0);
+        let sin_210 = -(1.0_f64 / 2.0);
+        Self::new(cos_210, -sin_210, sin_210, cos_210)
+    }
+
+    pub fn rot225() -> Self {
+        let sin_225 = -(2_f64.sqrt() / 2.0);
+        let cos_225 = -(2_f64.sqrt() / 2.0);
+        Self::new(cos_225, -sin_225, sin_225, cos_225)
+    }
+
+    pub fn rot240() -> Self {
+        let sin_240 = -(3.0_f64.sqrt() / 2.0);
+        let cos_240 = -(1.0_f64 / 2.0);
+        Self::new(cos_240, -sin_240, sin_240, cos_240)
+    }
+
+    pub const fn rot270() -> Self {
+        Self::new(0.0, 1.0, -1.0, 0.0)
+    }
+
+    pub fn rot300() -> Self {
+        let sin_300 = -(3.0_f64.sqrt() / 2.0);
+        let cos_300 = 1.0_f64 / 2.0;
+        Self::new(cos_300, -sin_300, sin_300, cos_300)
+    }
+
+    pub fn rot315() -> Self {
+        let sin_315 = -(2_f64.sqrt() / 2.0);
+        let cos_315 = 2_f64.sqrt() / 2.0;
+        Self::new(cos_315, -sin_315, sin_315, cos_315)
+    }
+
+    pub fn rot330() -> Self {
+        let cos_330 = 3.0_f64.sqrt() / 2.0;
+        let sin_330 = -(1.0_f64 / 2.0);
+        Self::new(cos_330, -sin_330, sin_330, cos_330)
+    }
+
     pub fn reflect(th: &f64) -> Self {
         let cos_2th = (th * 2.0).cos();
         let sin_2th = (th * 2.0).sin();
