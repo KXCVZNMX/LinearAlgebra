@@ -186,6 +186,66 @@ impl Vec2 {
         Transform2::rot(th) * self
     }
 
+    pub fn rot30(&self) -> Vec2 {
+        Transform2::rot30() * self
+    }
+
+    pub fn rot45(&self) -> Vec2 {
+        Transform2::rot60() * self
+    }
+
+    pub fn rot60(&self) -> Vec2 {
+        Transform2::rot60() * self
+    }
+
+    pub fn rot90(&self) -> Vec2 {
+        Transform2::rot90() * self
+    }
+
+    pub fn rot120(&self) -> Vec2 {
+        Transform2::rot120() * self
+    }
+
+    pub fn rot135(&self) -> Vec2 {
+        Transform2::rot135() * self
+    }
+
+    pub fn rot150(&self) -> Vec2 {
+        Transform2::rot150() * self
+    }
+
+    pub fn rot180(&self) -> Vec2 {
+        Transform2::rot180() * self
+    }
+
+    pub fn rot210(&self) -> Vec2 {
+        Transform2::rot210() * self
+    }
+
+    pub fn rot225(&self) -> Vec2 {
+        Transform2::rot225() * self
+    }
+
+    pub fn rot240(&self) -> Vec2 {
+        Transform2::rot240() * self
+    }
+
+    pub fn rot270(&self) -> Vec2 {
+        Transform2::rot270() * self
+    }
+
+    pub fn rot300(&self) -> Vec2 {
+        Transform2::rot300() * self
+    }
+
+    pub fn rot315(&self) -> Vec2 {
+        Transform2::rot315() * self
+    }
+
+    pub fn rot330(&self) -> Vec2 {
+        Transform2::rot330() * self
+    }
+
     pub fn reflect(&self, th: &f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
