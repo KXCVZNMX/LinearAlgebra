@@ -125,7 +125,7 @@ impl UnitVec2 {
         if (i == 0f32 && j == 0f32) || norm < 1f32 {
             None
         } else {
-            let inv = 1f32 / f32::sqrt(i.mul_add(i, j * j));
+            let inv = 1f32 / norm;
             Some(Self {
                 i: i * inv,
                 j: j * inv,
