@@ -133,6 +133,14 @@ impl UnitVec2 {
         }
     }
 
+    pub const fn i(&self) -> f32 {
+        self.i
+    }
+
+    pub const fn j(&self) -> f32 {
+        self.j
+    }
+
     pub const fn new_unchecked(i: f32, j: f32) -> Self {
         Self { i, j }
     }
