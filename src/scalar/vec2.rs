@@ -23,6 +23,7 @@ pub struct Vec2 {
 /// let norm = (uv.i().powi(2) + uv.j().powi(2)).sqrt(); // √(i^2 + j^2)
 /// assert!((norm - 1.0).abs() <= f64::EPSILON);
 /// ```
+#[derive(Debug)]
 pub struct UnitVec2 {
     i: f64,
     j: f64,
