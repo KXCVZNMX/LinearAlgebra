@@ -32,9 +32,9 @@ pub struct UnitVec2 {
 ///
 /// # Layout
 ///
-///     (a1, a2)
+/// (a1, a2)
 ///
-///     (b1, b2)
+/// (b1, b2)
 pub struct Transform2(((f64, f64), (f64, f64)));
 
 impl Vec2 {
