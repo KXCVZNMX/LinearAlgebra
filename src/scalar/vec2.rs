@@ -906,6 +906,18 @@ impl const PartialEq for UnitVec2 {
     }
 }
 
+impl const PartialEq<Vec2> for UnitVec2 {
+    fn eq(&self, other: &Vec2) -> bool {
+        self.i == other.i && self.j == other.j
+    }
+}
+
+impl const PartialEq<UnitVec2> for Vec2 {
+    fn eq(&self, other: &UnitVec2) -> bool {
+        self.i == other.i && self.j == other.j
+    }
+}
+
 impl const Index<usize> for Transform2 {
     type Output = f64;
 
