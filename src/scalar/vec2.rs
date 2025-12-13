@@ -1082,8 +1082,8 @@ impl const Mul<&Vec2> for &Transform2 {
 
     fn mul(self, rhs: &Vec2) -> Self::Output {
         Vec2::new(
-            self.0.0.0 * rhs.i + self.0.0.1 * rhs.j,
-            self.0.1.0 * rhs.i + self.0.1.1 * rhs.j,
+            self[0] * rhs.i + self[1] * rhs.j,
+            self[2] * rhs.i + self[3] * rhs.j,
         )
     }
 }
