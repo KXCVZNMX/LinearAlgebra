@@ -42,7 +42,7 @@ impl Vec2 {
     
     #[inline]
     pub fn norm(&self) -> f64 {
-        f64::sqrt(self.0[0].mul_add(self.0[0], self.0[1] * self.0[1]))
+        (self.0 * self.0).reduce_sum().sqrt()
     }
     
     #[inline]
