@@ -131,7 +131,7 @@ impl Vec2 {
     ///
     /// This function should be used when comparing two vectors or other operations that does not
     /// require the actual magnitude of the vector. This is because this function can be evaluated
-    /// at constant time and does not require the square root function, hence making it a low cost
+    /// cheaply since it does not require the square root function.
     /// function.
     ///
     /// $$\|\| \vec a \|\|^2 = a_i^2 + a_j^2 $$
