@@ -780,3 +780,17 @@ impl PartialEq<UnitVec2> for Vec2 {
         self.0[0] == other.0[0] && self.0[1] == other.0[1]
     }
 }
+
+impl Index<usize> for Transform2 {
+    type Output = f64;
+
+    fn index(&self, index: usize) -> &Self::Output {
+        match index {
+            0 => &self.0.0[0],
+            1 => &self.0.0[1],
+            2 => &self.0.1[0],
+            3 => &self.0.1[1],
+            _ => panic!("index out of bounds")
+        }
+    }
+}
