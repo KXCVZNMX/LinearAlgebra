@@ -2,6 +2,7 @@ use core::simd::f64x2;
 use core::simd::Simd;
 use std::ops::{Add, AddAssign, Div, DivAssign, Index, Mul, MulAssign, Neg, Sub, SubAssign};
 use std::simd::prelude::SimdFloat;
+use std::simd::simd_swizzle;
 
 #[repr(transparent)]
 #[derive(Debug, Copy, Clone)]
