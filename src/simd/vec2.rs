@@ -327,7 +327,8 @@ impl Vec2 {
 }
 
 impl UnitVec2 {
-    pub fn new(i: f64, j: f64) -> Option<Self> {
+    pub fn new(v: f64x2) -> Option<Self> {
+        let [i, j] = v.to_array();
         if i == 0.0 && j == 0.0 {
             None
         } else {
