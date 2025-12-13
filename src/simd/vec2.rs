@@ -57,7 +57,7 @@ impl Vec2 {
     
     #[inline]
     pub fn unit_v_unchecked(&self) -> UnitVec2 {
-        UnitVec2::new_unchecked(self.0[0], self.0[1])
+        UnitVec2(self.0)
     }
     
     #[inline]
