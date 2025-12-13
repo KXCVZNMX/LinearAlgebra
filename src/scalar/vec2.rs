@@ -198,7 +198,7 @@ impl Vec2 {
         Transform2::rot60() * self
     }
 
-    pub fn rot90(&self) -> Vec2 {
+    pub const fn rot90(&self) -> Vec2 {
         Transform2::rot90() * self
     }
 
