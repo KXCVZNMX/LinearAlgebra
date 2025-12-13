@@ -439,10 +439,10 @@ impl Vec2 {
     /// $$\begin{bmatrix} x' \\\ y'\end{bmatrix} = \begin{bmatrix} cos(\theta) & -sin(\theta) \\\ sin(\theta) & cos(\theta)\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
     ///
     /// If you are rotating by special angles
-    /// (i.e. $\frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2},$ etc.), you can use the
-    /// given functions below of `Vec2::rot30`, `Vec2::rot45`, `Vec2::rot60`, etc. for faster speeds,
-    /// better accuracy and precision, since it only uses square roots, rather than trigonometric
-    /// functions.
+    /// (i.e. $\frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2},$ etc.), consider using
+    /// the given functions below of `Vec2::rot30`, `Vec2::rot45`, `Vec2::rot60`, etc. for faster
+    /// speeds, better accuracy and precision, since it only uses square roots, rather than
+    /// trigonometric functions.
     ///
     /// # Examples
     ///
