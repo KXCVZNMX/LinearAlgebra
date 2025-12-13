@@ -47,7 +47,7 @@ impl Vec2 {
     
     #[inline]
     pub fn norm_sq(&self) -> f64 {
-        self.0[0].mul_add(self.0[0], self.0[1] * self.0[1])
+        (self.0 * self.0).reduce_sum()
     }
     
     #[inline]
