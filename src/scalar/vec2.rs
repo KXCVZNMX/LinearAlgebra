@@ -576,9 +576,9 @@ impl Vec2 {
     pub const fn dilate(&self, a: f64, b: f64) -> Vec2 {
         Transform2::dilate(a, b) * self
     }
-
-    pub const fn shear(&self, x: f64, y: f64) -> Vec2 {
-        Transform2::shear(x, y) * self
+    
+    pub const fn shear(&self, c: f64, d: f64) -> Vec2 {
+        Transform2::shear(c, d) * self
     }
 }
 
