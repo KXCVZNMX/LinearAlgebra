@@ -573,3 +573,17 @@ impl const PartialEq for Vec2 {
         self.i == other.i && self.j == other.j
     }
 }
+
+impl const Index<usize> for Transform2 {
+    type Output = f64;
+
+    fn index(&self, index: usize) -> &Self::Output {
+        match index {
+            0 => &self.0.0.0,
+            1 => &self.0.0.1,
+            2 => &self.0.1.0,
+            3 => &self.0.1.1,
+            _ => panic!("Index out of range")
+        }
+    }
+}
