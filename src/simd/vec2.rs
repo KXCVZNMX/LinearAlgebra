@@ -364,7 +364,7 @@ impl UnitVec2 {
 
     #[inline]
     pub fn as_vec2(&self) -> Vec2 {
-        Vec2::new(self.0[0], self.0[1])
+        Vec2(self.0)
     }
 }
 
