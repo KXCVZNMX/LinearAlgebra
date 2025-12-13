@@ -49,6 +49,7 @@ impl Vec2 {
     /// assert_eq!(v.i(), 1.0);
     /// assert_eq!(v.j(), 2.0);
     /// ```
+    #[inline]
     pub const fn new(i: f64, j: f64) -> Self {
         Self { i, j }
     }
@@ -64,6 +65,7 @@ impl Vec2 {
     /// assert_eq!(v.j(), 0.0);
     /// assert_eq!(v.norm_sq(), 0.0);
     /// ```
+    #[inline]
     pub const fn zero() -> Self {
         Self { i: 0.0, j: 0.0 }
     }
@@ -79,6 +81,7 @@ impl Vec2 {
     /// assert_eq!(v.j(), 1.0);
     /// assert_eq!(v.norm_sq(), 2.0);
     /// ```
+    #[inline]
     pub const fn one() -> Self {
         Self { i: 1.0, j: 1.0 }
     }
@@ -92,6 +95,7 @@ impl Vec2 {
     /// let v = Vec2::new(10.0, 0.0);
     /// assert_eq!(v.i(), 10.0);
     /// ```
+    #[inline]
     pub const fn i(&self) -> f64 {
         self.i
     }
@@ -105,6 +109,7 @@ impl Vec2 {
     /// let v = Vec2::new(0.0, 10.0);
     /// assert_eq!(v.j(), 10.0);
     /// ```
+    #[inline]
     pub const fn j(&self) -> f64 {
         self.j
     }
@@ -123,6 +128,7 @@ impl Vec2 {
     /// let norm = v.norm();
     /// assert!((norm - 2.0_f64.sqrt()).abs() <= f64::EPSILON)
     /// ```
+    #[inline]
     pub fn norm(&self) -> f64 {
         f64::sqrt(self.i.mul_add(self.i, self.j * self.j))
     }
@@ -144,6 +150,7 @@ impl Vec2 {
     /// let norm_sq = v.norm_sq();
     /// assert!((norm_sq - 2.0_f64).abs() <= f64::EPSILON)
     /// ```
+    #[inline]
     pub const fn norm_sq(&self) -> f64 {
         self.i * self.i + self.j * self.j
     }
@@ -177,6 +184,7 @@ impl Vec2 {
     ///
     /// assert!(u_zv.is_none());
     /// ```
+    #[inline]
     pub fn unit_v(&self) -> Option<UnitVec2> {
         UnitVec2::new(self.i, self.j)
     }
@@ -199,6 +207,7 @@ impl Vec2 {
     /// assert_eq!(v.i(), uv.i());
     /// assert_eq!(v.j(), uv.j());
     /// ```
+    #[inline]
     pub fn unit_v_unchecked(&self) -> UnitVec2 {
         UnitVec2::new_unchecked(self.i, self.j)
     }
@@ -223,6 +232,7 @@ impl Vec2 {
     /// let v3 = Vec2::one();
     /// assert_eq!(v3.dot(&v1), 1.0);
     /// ```
+    #[inline]
     pub const fn dot(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.i + self.j * rhs.j
     }
@@ -238,6 +248,7 @@ impl Vec2 {
     /// The order of application matters, as:
     ///
     /// $$\vec a \times \vec b = -(\vec b \times \vec a) $$
+    #[inline]
     pub const fn cross(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.j - self.j * rhs.i
     }
@@ -422,6 +433,7 @@ impl Vec2 {
     /// assert_eq!(a.lerp(&b, 1.0), b);
     /// assert_eq!(a.lerp(&b, -1.0), -b);
     /// ```
+    #[inline]
     pub const fn lerp(&self, rhs: &Vec2, t: f64) -> Vec2 {
         (1.0 - t) * self + t * rhs
     }
@@ -449,81 +461,97 @@ impl Vec2 {
     /// assert!((v_rotated.i() - v_rotated_control.i()).abs() <= f64::EPSILON);
     /// assert!((v_rotated.j() - v_rotated_control.j()).abs() <= f64::EPSILON);
     /// ```
+    #[inline]
     pub fn rot(&self, th: f64) -> Vec2 {
         Transform2::rot(th) * self
     }
 
     /// Rotates the vector around the origin by 30 degrees ($\frac{\pi}{6}$).
+    #[inline]
     pub fn rot30(&self) -> Vec2 {
         Transform2::rot30() * self
     }
 
     /// Rotates the vector around the origin by 45 degrees ($\frac{\pi}{4}$).
+    #[inline]
     pub fn rot45(&self) -> Vec2 {
         Transform2::rot60() * self
     }
 
     /// Rotates the vector around the origin by 60 degrees ($\frac{\pi}{3}$).
+    #[inline]
     pub fn rot60(&self) -> Vec2 {
         Transform2::rot60() * self
     }
 
     /// Rotates the vector around the origin by 90 degrees ($\frac{\pi}{2}$).
+    #[inline]
     pub const fn rot90(&self) -> Vec2 {
         Transform2::rot90() * self
     }
 
     /// Rotates the vector around the origin by 120 degrees ($\frac{2 \pi}{3}$).
+    #[inline]
     pub fn rot120(&self) -> Vec2 {
         Transform2::rot120() * self
     }
 
     /// Rotates the vector around the origin by 135 degrees ($\frac{3 \pi}{4}$).
+    #[inline]
     pub fn rot135(&self) -> Vec2 {
         Transform2::rot135() * self
     }
 
     /// Rotates the vector around the origin by 150 degrees ($\frac{5 \pi}{6}$).
+    #[inline]
     pub fn rot150(&self) -> Vec2 {
         Transform2::rot150() * self
     }
 
     /// Rotates the vector around the origin by 180 degrees ($\pi$).
+    #[inline]
     pub const fn rot180(&self) -> Vec2 {
         Transform2::rot180() * self
     }
 
     /// Rotates the vector around the origin by 210 degrees ($\frac{7 \pi}{6}$).
+    #[inline]
     pub fn rot210(&self) -> Vec2 {
         Transform2::rot210() * self
     }
 
     /// Rotates the vector around the origin by 225 degrees ($\frac{5 \pi}{4}$).
+    #[inline]
     pub fn rot225(&self) -> Vec2 {
         Transform2::rot225() * self
     }
 
     /// Rotates the vector around the origin by 240 degrees ($\frac{4 \pi}{3}$).
+    #[inline]
     pub fn rot240(&self) -> Vec2 {
         Transform2::rot240() * self
     }
 
     /// Rotates the vector around the origin by 270 degrees ($\frac{3 \pi}{2}$).
+    #[inline]
     pub const fn rot270(&self) -> Vec2 {
         Transform2::rot270() * self
     }
 
     /// Rotates the vector around the origin by 300 degrees ($\frac{5 \pi}{3}$).
+    #[inline]
     pub fn rot300(&self) -> Vec2 {
         Transform2::rot300() * self
     }
 
     /// Rotates the vector around the origin by 315 degrees ($\frac{7 \pi}{4}$).
+    #[inline]
     pub fn rot315(&self) -> Vec2 {
         Transform2::rot315() * self
     }
 
     /// Rotates the vector around the origin by 330 degrees ($\frac{11 \pi}{6}$).
+    #[inline]
     pub fn rot330(&self) -> Vec2 {
         Transform2::rot330() * self
     }
@@ -549,26 +577,31 @@ impl Vec2 {
     /// assert!((v_reflected_x.i() - v_reflected_x_control.i()).abs() <= f64::EPSILON);
     /// assert!((v_reflected_x.j() - v_reflected_x_control.j()).abs() <= f64::EPSILON);
     /// ```
+    #[inline]
     pub fn reflect(&self, th: f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
 
     /// Reflects the vector across the x-axis
+    #[inline]
     pub const fn reflect_x(&self) -> Vec2 {
         Transform2::reflect_x() * self
     }
 
     /// Reflects the vector across the y-axis
+    #[inline]
     pub const fn reflect_y(&self) -> Vec2 {
         Transform2::reflect_y() * self
     }
 
     /// Reflects the vector across the line $y = x$
+    #[inline]
     pub const fn reflect_y_x(&self) -> Vec2 {
         Transform2::reflect_y_x() * self
     }
 
     /// Reflects the vector across the line $y = -x$
+    #[inline]
     pub const fn reflect_y_neg_x(&self) -> Vec2 {
         Transform2::reflect_y_neg_x() * self
     }
@@ -589,6 +622,7 @@ impl Vec2 {
     /// assert_eq!(v.dilate(2.0, 1.0), Vec2::new(1.0, 2.0));
     /// assert_eq!(v.dilate(2.0, 2.0), Vec2::new(2.0, 2.0));
     /// ```
+    #[inline]
     pub const fn dilate(&self, a: f64, b: f64) -> Vec2 {
         Transform2::dilate(a, b) * self
     }
@@ -609,6 +643,7 @@ impl Vec2 {
     /// assert_eq!(v.shear(0.0, 1.0), Vec2::new(1.0, 2.0));
     /// assert_eq!(v.shear(1.0, 1.0), Vec2::new(2.0, 2.0));
     /// ```
+    #[inline]
     pub const fn shear(&self, c: f64, d: f64) -> Vec2 {
         Transform2::shear(c, d) * self
     }
@@ -659,6 +694,7 @@ impl UnitVec2 {
     /// assert_eq!(uv.i(), 1.0);
     /// assert_eq!(uv.j(), 0.0);
     /// ```
+    #[inline]
     pub const fn new_unchecked(i: f64, j: f64) -> Self {
         Self { i, j }
     }
@@ -672,6 +708,7 @@ impl UnitVec2 {
     /// let v = UnitVec2::new(10.0, 0.0).unwrap();
     /// assert_eq!(v.i(), 1.0);
     /// ```
+    #[inline]
     pub const fn i(&self) -> f64 {
         self.i
     }
@@ -685,6 +722,7 @@ impl UnitVec2 {
     /// let v = UnitVec2::new(0.0, 10.0).unwrap();
     /// assert_eq!(v.j(), 1.0);
     /// ```
+    #[inline]
     pub const fn j(&self) -> f64 {
         self.j
     }
@@ -698,6 +736,7 @@ impl UnitVec2 {
     /// let v = UnitVec2::unit_i();
     /// assert_eq!(v.i(), 1.0);
     /// ```
+    #[inline]
     pub const fn unit_i() -> Self {
         Self::new_unchecked(1.0, 0.0)
     }
@@ -711,11 +750,13 @@ impl UnitVec2 {
     /// let v = UnitVec2::unit_j();
     /// assert_eq!(v.j(), 1.0);
     /// ```
+    #[inline]
     pub const fn unit_j() -> Self {
         Self::new_unchecked(0.0, 1.0)
     }
 
     /// Returns a `Vec2` that is the current `UnitVec2`.
+    #[inline]
     pub const fn as_vec2(&self) -> Vec2 {
         Vec2::new(self.i, self.j)
     }
@@ -736,6 +777,7 @@ impl Transform2 {
     /// assert_eq!(t[2], 0.0);
     /// assert_eq!(t[3], 1.0);
     /// ```
+    #[inline]
     pub const fn new(a1: f64, a2: f64, b1: f64, b2: f64) -> Self {
         Self {
             0: ((a1, a2), (b1, b2)),
@@ -747,6 +789,7 @@ impl Transform2 {
     /// If you are rotating by a special degree, consider using the functions `Transform2::rot30`,
     /// `Transform2::rot45`, `Transform2::rot60`, etc. Since they are more precise and accurate,
     /// due to not using trigonometric functions.
+    #[inline]
     pub fn rot(th: f64) -> Self {
         let cos_th = th.cos();
         let sin_th = th.sin();
@@ -755,6 +798,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 30 degrees ($\frac{\pi}{6}$)
     /// around the origin.
+    #[inline]
     pub fn rot30() -> Self {
         let cos_30 = 3.0_f64.sqrt() / 2.0;
         let sin_30 = 1.0_f64 / 2.0;
@@ -763,6 +807,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 45 degrees ($\frac{\pi}{4}$)
     /// around the origin.
+    #[inline]
     pub fn rot45() -> Self {
         let ang_45 = 2_f64.sqrt() / 2.0;
         Self::new(ang_45, -ang_45, ang_45, ang_45)
@@ -770,6 +815,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 60 degrees ($\frac{\pi}{3}$)
     /// around the origin.
+    #[inline]
     pub fn rot60() -> Self {
         let sin_60 = 3.0_f64.sqrt() / 2.0;
         let cos_60 = 1.0_f64 / 2.0;
@@ -778,12 +824,14 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 90 degrees ($\frac{\pi}{2}$)
     /// around the origin.
+    #[inline]
     pub const fn rot90() -> Self {
         Self::new(0.0, -1.0, 1.0, 0.0)
     }
 
     /// Returns a rotation matrix which rotates the vector by 120 degrees ($\frac{2 \pi}{3}$)
     /// around the origin.
+    #[inline]
     pub fn rot120() -> Self {
         let sin_120 = 3.0_f64.sqrt() / 2.0;
         let cos_120 = -(1.0_f64 / 2.0);
@@ -792,6 +840,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 135 degrees ($\frac{3 \pi}{4}$)
     /// around the origin.
+    #[inline]
     pub fn rot135() -> Self {
         let sin_135 = 2_f64.sqrt() / 2.0;
         let cos_135 = -(2_f64.sqrt() / 2.0);
@@ -800,6 +849,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 150 degrees ($\frac{5 \pi}{6}$)
     /// around the origin.
+    #[inline]
     pub fn rot150() -> Self {
         let cos_150 = -(3.0_f64.sqrt() / 2.0);
         let sin_150 = 1.0_f64 / 2.0;
@@ -808,12 +858,14 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 180 degrees ($\pi$)
     /// around the origin.
+    #[inline]
     pub const fn rot180() -> Self {
         Self::new(-1.0, 0.0, 0.0, -1.0)
     }
 
     /// Returns a rotation matrix which rotates the vector by 210 degrees ($\frac{7 \pi}{6}$)
     /// around the origin.
+    #[inline]
     pub fn rot210() -> Self {
         let cos_210 = -(3.0_f64.sqrt() / 2.0);
         let sin_210 = -(1.0_f64 / 2.0);
@@ -822,6 +874,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 225 degrees ($\frac{5 \pi}{4}$)
     /// around the origin.
+    #[inline]
     pub fn rot225() -> Self {
         let sin_225 = -(2_f64.sqrt() / 2.0);
         let cos_225 = -(2_f64.sqrt() / 2.0);
@@ -830,6 +883,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 240 degrees ($\frac{4 \pi}{3}$)
     /// around the origin.
+    #[inline]
     pub fn rot240() -> Self {
         let sin_240 = -(3.0_f64.sqrt() / 2.0);
         let cos_240 = -(1.0_f64 / 2.0);
@@ -838,12 +892,14 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 270 degrees ($\frac{3 \pi}{2}$)
     /// around the origin.
+    #[inline]
     pub const fn rot270() -> Self {
         Self::new(0.0, 1.0, -1.0, 0.0)
     }
 
     /// Returns a rotation matrix which rotates the vector by 300 degrees ($\frac{5 \pi}{3}$)
     /// around the origin.
+    #[inline]
     pub fn rot300() -> Self {
         let sin_300 = -(3.0_f64.sqrt() / 2.0);
         let cos_300 = 1.0_f64 / 2.0;
@@ -852,6 +908,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 315 degrees ($\frac{7 \pi}{4}$)
     /// around the origin.
+    #[inline]
     pub fn rot315() -> Self {
         let sin_315 = -(2_f64.sqrt() / 2.0);
         let cos_315 = 2_f64.sqrt() / 2.0;
@@ -860,6 +917,7 @@ impl Transform2 {
 
     /// Returns a rotation matrix which rotates the vector by 330 degrees ($\frac{11 \pi}{6}$)
     /// around the origin.
+    #[inline]
     pub fn rot330() -> Self {
         let cos_330 = 3.0_f64.sqrt() / 2.0;
         let sin_330 = -(1.0_f64 / 2.0);
@@ -871,6 +929,7 @@ impl Transform2 {
     ///
     /// If you are reflecting across the x-axis, y-axis, $y = x $, or $y = -x $, use the templated
     /// functions below, as they are compile-time evaluated.
+    #[inline]
     pub fn reflect(th: f64) -> Self {
         let cos_2th = (th * 2.0).cos();
         let sin_2th = (th * 2.0).sin();
@@ -878,31 +937,37 @@ impl Transform2 {
     }
 
     /// Returns a reflection matrix which reflects the vector across the x-axis.
+    #[inline]
     pub const fn reflect_x() -> Self {
         Self::new(1.0, 0.0, 0.0, -1.0)
     }
 
     /// Returns a reflection matrix which reflects the vector across the y-axis.
+    #[inline]
     pub const fn reflect_y() -> Self {
         Self::new(-1.0, 0.0, 0.0, 1.0)
     }
 
     /// Returns a reflection matrix which reflects the vector across $y = x $.
+    #[inline]
     pub const fn reflect_y_x() -> Self {
         Self::new(0.0, 1.0, 1.0, 0.0)
     }
 
     /// Returns a reflection matrix which reflects the vector across $y = -x $.
+    #[inline]
     pub const fn reflect_y_neg_x() -> Self {
         Self::new(0.0, -1.0, -1.0, 0.0)
     }
 
     /// Returns a dilation matrix dilating factor 'x' from the x-axis and 'y' from the y-axis.
+    #[inline]
     pub const fn dilate(x: f64, y: f64) -> Self {
         Self::new(y, 0.0, 0.0, x)
     }
 
     /// Returns a shear matrix shearing factor 'x' from the x-axis and 'y' from the y-axis.
+    #[inline]
     pub const fn shear(x: f64, y: f64) -> Self {
         Self::new(1.0, x, y, 1.0)
     }
