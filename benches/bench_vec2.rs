@@ -164,7 +164,7 @@ fn bench_unit_vec2_operations(c: &mut Criterion) {
     let v = Vec2::new(rng.random_range(-100.0..100.0), rng.random_range(-100.0..100.0));
 
     c.bench_function("UnitVec2::new", |b| {
-        b.iter(|| UnitVec2::new(v.i(), v.j()))
+        b.iter(|| UnitVec2::new(v.data()))
     });
 
     let unit_v = v.unit_v().unwrap();
