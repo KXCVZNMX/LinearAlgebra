@@ -534,23 +534,47 @@ impl Vec2 {
         Transform2::rot330() * self
     }
 
-    /// Reflects the matrix by a line which makes `th` (radians) with the x-axis
+    /// Reflects the vector by a line that makes `th` (radians) with the x-axis.
+    ///
+    /// This function applies a reflection transformation matrix onto the vector as such:
+    ///
+    /// $$\begin{bmatrix} x' \\\ y'\end{bmatrix} = \begin{bmatrix} cos(2 \theta) & sin(2 \theta) \\\ sin(2 \theta) & -cos(2 \theta)\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
+    ///
+    /// If you are reflecting by the x-axis, y-axis, $y = x $, or $y = -x $, consider using the
+    /// given functions below, as they are more accurate and precise due to not needing to use
+    /// trigonometric functions, which has an undetermined precision. It could also be evaluated
+    /// at compile-time, making it faster too.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::one();
+    /// let v_reflected_x = v.reflect(0.0);
+    /// let v_reflected_x_control = Vec2::new(1.0, -1.0);
+    /// assert!((v_reflected_x.i() - v_reflected_x_control.i()).abs() <= f64::EPSILON);
+    /// assert!((v_reflected_x.j() - v_reflected_x_control.j()).abs() <= f64::EPSILON);
+    /// ```
     pub fn reflect(&self, th: f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
 
+    /// Reflects the vector across the x-axis
     pub const fn reflect_x(&self) -> Vec2 {
         Transform2::reflect_x() * self
     }
 
+    /// Reflects the vector across the y-axis
     pub const fn reflect_y(&self) -> Vec2 {
         Transform2::reflect_y() * self
     }
 
+    /// Reflects the vector across the line $y = x$
     pub const fn reflect_y_x(&self) -> Vec2 {
         Transform2::reflect_y_x() * self
     }
 
+    /// Reflects the vector across the line $y = -x$
     pub const fn reflect_y_neg_x(&self) -> Vec2 {
         Transform2::reflect_y_neg_x() * self
     }
