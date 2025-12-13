@@ -67,7 +67,9 @@ impl Vec2 {
     
     #[inline]
     pub fn cross(&self, rhs: &Vec2) -> f64 {
-        self.0[0] * rhs.0[1] - self.0[1] * rhs.0[0]
+        let prod = self.0 * rhs.0.reverse();
+        let diff = prod - prod.reverse();
+        diff[0]
     }
 
     pub fn angle(&self, rhs: &Vec2) -> Option<f64> {
