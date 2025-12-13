@@ -98,7 +98,8 @@ impl Vec2 {
             None
         } else {
             let a_dot_b_div_n_sq = self.dot(rhs) / norm_sq;
-            Some(Vec2::new(a_dot_b_div_n_sq * rhs.0[0], a_dot_b_div_n_sq * rhs.0[1]))
+            let [r_i, r_j] = rhs.0.as_array();
+            Some(Vec2::new(a_dot_b_div_n_sq * r_i, a_dot_b_div_n_sq * r_j))
         }
     }
 
