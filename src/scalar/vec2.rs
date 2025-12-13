@@ -572,6 +572,14 @@ impl Vec2 {
     pub const fn reflect_y_neg_x(&self) -> Vec2 {
         Transform2::reflect_y_neg_x() * self
     }
+    
+    pub const fn dilate(&self, x: f64, y: f64) -> Vec2 {
+        Transform2::dilate(x, y) * self
+    }
+
+    pub const fn shear(&self, x: f64, y: f64) -> Vec2 {
+        Transform2::shear(x, y) * self
+    }
 }
 
 impl UnitVec2 {
