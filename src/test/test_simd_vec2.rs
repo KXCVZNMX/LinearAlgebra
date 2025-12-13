@@ -1,6 +1,7 @@
 #[cfg(test)]
 mod tests {
     use std::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI};
+    use std::simd::Simd;
     use crate::simd::vec2::*;
 
     const EPS: f64 = f64::EPSILON;
@@ -35,13 +36,13 @@ mod tests {
     #[test]
     fn unit_vec2_new_and_accessors() {
         // Non-zero -> Some
-        let uv = UnitVec2::new(3.0, 4.0).unwrap();
+        let uv = UnitVec2::new(Simd::from_array([3.0, 4.0])).unwrap();
         // Length ≈ 1
         let n2 = uv.as_vec2().norm_sq();
         assert!(approx(n2, 1.0));
 
         // Zero -> None
-        assert!(UnitVec2::new(0.0, 0.0).is_none());
+        assert!(UnitVec2::new(Simd::from_array([0.0, 0.0])).is_none());
 
         // unit_i / unit_j
         let ui = UnitVec2::unit_i();
@@ -55,7 +56,7 @@ mod tests {
 
     #[test]
     fn unit_vec2_unchecked() {
-        let uv = UnitVec2::new_unchecked(10.0, -2.0);
+        let uv = UnitVec2::new_unchecked(Simd::from_array([10.0, -2.0]));
         assert!(approx(uv.i(), 10.0));
         assert!(approx(uv.j(), -2.0));
 
@@ -381,9 +382,9 @@ mod tests {
         assert_eq!(v1, v2);
         assert_ne!(v1, v3);
 
-        let u1 = UnitVec2::new_unchecked(1.0, 0.0);
-        let u2 = UnitVec2::new_unchecked(1.0, 0.0);
-        let u3 = UnitVec2::new_unchecked(0.0, 1.0);
+        let u1 = UnitVec2::new_unchecked(Simd::from_array([1.0, 0.0]));
+        let u2 = UnitVec2::new_unchecked(Simd::from_array([1.0, 0.0]));
+        let u3 = UnitVec2::new_unchecked(Simd::from_array([0.0, 1.0]));
 
         assert_eq!(u1, u2);
         assert_ne!(u1, u3);
@@ -404,16 +405,16 @@ mod tests {
         assert_eq!(tv, v);
 
         // Indexing
-        assert!(approx(t.data()[0], 1.0));
-        assert!(approx(t.data()[1], 0.0));
-        assert!(approx(t.data()[2], 0.0));
-        assert!(approx(t.data()[3], 1.0));
+        assert!(approx(t[0], 1.0));
+        assert!(approx(t[1], 0.0));
+        assert!(approx(t[2], 0.0));
+        assert!(approx(t[3], 1.0));
     }
 
     #[test]
     #[should_panic]
     fn transform2_index_out_of_range_panics() {
         let t = Transform2::new(1.0, 0.0, 0.0, 1.0);
-        let _ = t.data()[4]; // should panic
+        let _ = t[5]; // should panic
     }
 }
