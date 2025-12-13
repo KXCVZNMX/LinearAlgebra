@@ -110,9 +110,6 @@ impl Vec2 {
     }
 
     /// Returns the magnitude of the vector.
-    /// 
-    /// The return value should always be greater or equal to 0 unless errors due to floating point
-    /// arithmetics.
     ///
     /// The magnitude is found with:
     ///
