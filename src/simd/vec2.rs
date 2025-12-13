@@ -682,6 +682,14 @@ impl Mul<f64> for Vec2 {
     }
 }
 
+impl Mul<f64> for &Vec2 {
+    type Output = Vec2;
+
+    fn mul(self, rhs: f64) -> Self::Output {
+        Vec2(Simd::splat(rhs) * self.0)
+    }
+}
+
 impl Mul<Vec2> for f64 {
     type Output = Vec2;
 
