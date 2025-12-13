@@ -250,7 +250,7 @@ impl Vec2 {
         Transform2::reflect(th) * self
     }
 
-    pub fn reflect_x(&self) -> Vec2 {
+    pub const fn reflect_x(&self) -> Vec2 {
         Transform2::reflect_x() * self
     }
 
