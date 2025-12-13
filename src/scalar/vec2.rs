@@ -1098,6 +1098,15 @@ impl const Div<f64> for Vec2 {
     }
 }
 
+impl const Div<f64> for &Vec2 {
+    type Output = Vec2;
+
+    fn div(self, rhs: f64) -> Self::Output {
+        let inv_rhs = 1.0 / rhs;
+        Vec2::new(self.i * inv_rhs, self.j * inv_rhs)
+    }
+}
+
 impl const AddAssign for Vec2 {
     fn add_assign(&mut self, rhs: Self) {
         *self = Self::new(self.i + rhs.i, self.j + rhs.j);
