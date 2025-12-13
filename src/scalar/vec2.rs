@@ -1076,6 +1076,17 @@ impl const Mul<&Vec2> for Transform2 {
     }
 }
 
+impl const Mul<&Vec2> for &Transform2 {
+    type Output = Vec2;
+
+    fn mul(self, rhs: &Vec2) -> Self::Output {
+        Vec2::new(
+            self.0.0.0 * rhs.i + self.0.0.1 * rhs.j,
+            self.0.1.0 * rhs.i + self.0.1.1 * rhs.j,
+        )
+    }
+}
+
 impl const Mul for Transform2 {
     type Output = Transform2;
 
