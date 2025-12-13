@@ -459,66 +459,82 @@ impl Vec2 {
         Transform2::rot(th) * self
     }
 
+    /// Rotates the vector around the origin by 30 degrees ($\frac{\pi}{6}$).
     pub fn rot30(&self) -> Vec2 {
         Transform2::rot30() * self
     }
 
+    /// Rotates the vector around the origin by 45 degrees ($\frac{\pi}{4}$).
     pub fn rot45(&self) -> Vec2 {
         Transform2::rot60() * self
     }
 
+    /// Rotates the vector around the origin by 60 degrees ($\frac{\pi}{3}$).
     pub fn rot60(&self) -> Vec2 {
         Transform2::rot60() * self
     }
 
+    /// Rotates the vector around the origin by 90 degrees ($\frac{\pi}{2}$).
     pub const fn rot90(&self) -> Vec2 {
         Transform2::rot90() * self
     }
 
+    /// Rotates the vector around the origin by 120 degrees ($\frac{2 \pi}{3}$).
     pub fn rot120(&self) -> Vec2 {
         Transform2::rot120() * self
     }
 
+    /// Rotates the vector around the origin by 135 degrees ($\frac{3 \pi}{4}$).
     pub fn rot135(&self) -> Vec2 {
         Transform2::rot135() * self
     }
 
+    /// Rotates the vector around the origin by 150 degrees ($\frac{5 \pi}{6}$).
     pub fn rot150(&self) -> Vec2 {
         Transform2::rot150() * self
     }
 
+    /// Rotates the vector around the origin by 180 degrees ($\pi$).
     pub const fn rot180(&self) -> Vec2 {
         Transform2::rot180() * self
     }
 
+    /// Rotates the vector around the origin by 210 degrees ($\frac{7 \pi}{6}$).
     pub fn rot210(&self) -> Vec2 {
         Transform2::rot210() * self
     }
 
+    /// Rotates the vector around the origin by 225 degrees ($\frac{5 \pi}{4}$).
     pub fn rot225(&self) -> Vec2 {
         Transform2::rot225() * self
     }
 
+    /// Rotates the vector around the origin by 240 degrees ($\frac{4 \pi}{3}$).
     pub fn rot240(&self) -> Vec2 {
         Transform2::rot240() * self
     }
 
+    /// Rotates the vector around the origin by 270 degrees ($\frac{3 \pi}{2}$).
     pub const fn rot270(&self) -> Vec2 {
         Transform2::rot270() * self
     }
 
+    /// Rotates the vector around the origin by 300 degrees ($\frac{5 \pi}{3}$).
     pub fn rot300(&self) -> Vec2 {
         Transform2::rot300() * self
     }
 
+    /// Rotates the vector around the origin by 315 degrees ($\frac{7 \pi}{4}$).
     pub fn rot315(&self) -> Vec2 {
         Transform2::rot315() * self
     }
 
+    /// Rotates the vector around the origin by 330 degrees ($\frac{11 \pi}{6}$).
     pub fn rot330(&self) -> Vec2 {
         Transform2::rot330() * self
     }
 
+    /// Reflects the matrix by a line which makes `th` (radians) with the x-axis
     pub fn reflect(&self, th: f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
