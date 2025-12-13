@@ -40,6 +40,11 @@ impl Vec2 {
     pub fn j(&self) -> f64 {
         self.0[1]
     }
+
+    #[inline]
+    pub fn data(&self) -> f64x2 {
+        self.0
+    }
     
     #[inline]
     pub fn norm(&self) -> f64 {
