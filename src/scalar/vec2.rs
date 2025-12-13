@@ -578,6 +578,17 @@ impl Vec2 {
     /// The formula is:
     ///
     /// $$\begin{bmatrix}x' \\\ y'\end{bmatrix} = \begin{bmatrix} b & 0 \\\ 0 & a\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::one();
+    ///
+    /// assert_eq!(v.dilate(1.0, 2.0), Vec2::new(2.0, 1.0));
+    /// assert_eq!(v.dilate(2.0, 1.0), Vec2::new(1.0, 2.0));
+    /// assert_eq!(v.dilate(2.0, 2.0), Vec2::new(2.0, 2.0));
+    /// ```
     pub const fn dilate(&self, a: f64, b: f64) -> Vec2 {
         Transform2::dilate(a, b) * self
     }
