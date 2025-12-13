@@ -338,8 +338,8 @@ impl UnitVec2 {
     }
     
     #[inline]
-    pub const fn new_unchecked(i: f64, j: f64) -> Self {
-        Self(Simd::from_array([i, j]))
+    pub const fn new_unchecked(v: f64x2) -> Self {
+        Self(v)
     }
 
     #[inline]
