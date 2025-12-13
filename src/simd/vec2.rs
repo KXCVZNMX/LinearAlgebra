@@ -1,6 +1,7 @@
-use core::simd::{f64x2, f64x4};
+use core::simd::f64x2;
 use core::simd::Simd;
-use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
+use std::ops::{Add, AddAssign, Div, DivAssign, Index, Mul, MulAssign, Neg, Sub, SubAssign};
+use std::simd::prelude::SimdFloat;
 
 #[repr(transparent)]
 #[derive(Debug, Copy, Clone)]
@@ -52,7 +53,7 @@ impl Vec2 {
     
     #[inline]
     pub fn unit_v(&self) -> Option<UnitVec2> {
-        UnitVec2::new(self.0[0], self.0[1])
+        UnitVec2::new(self.0)
     }
     
     #[inline]
@@ -64,7 +65,7 @@ impl Vec2 {
     pub fn dot(&self, rhs: &Vec2) -> f64 {
         (self.0 * rhs.0).reduce_sum()
     }
-    
+
     #[inline]
     pub fn cross(&self, rhs: &Vec2) -> f64 {
         let prod = self.0 * rhs.0.reverse();
@@ -635,35 +636,14 @@ impl Neg for &Vec2 {
     }
 }
 
-impl Mul<f64> for Vec2 {
-    type Output = Vec2;
-
-    fn mul(self, rhs: f64) -> Self::Output {
-        Vec2::new(self.0[0] * rhs, self.0[1] * rhs)
-    }
-}
-
-impl Mul<f64> for &Vec2 {
-    type Output = Vec2;
-
-    fn mul(self, rhs: f64) -> Self::Output {
-        Vec2::new(self.0[0] * rhs, self.0[1] * rhs)
-    }
-}
-
-impl Mul<Vec2> for f64 {
+impl Mul<Vec2> for Transform2 {
     type Output = Vec2;
 
     fn mul(self, rhs: Vec2) -> Self::Output {
-        Vec2::new(self * rhs.0[0], self * rhs.0[1])
-    }
-}
-
-impl Mul<&Vec2> for f64 {
-    type Output = Vec2;
-
-    fn mul(self, rhs: &Vec2) -> Self::Output {
-        Vec2::new(self * rhs.0[0], self * rhs.0[1])
+        Vec2(Simd::from_array([
+            (self.0.0 * rhs.0).reduce_sum(),
+            (self.0.1 * rhs.0).reduce_sum(),
+        ]))
     }
 }
 
@@ -671,47 +651,26 @@ impl Mul<&Vec2> for Transform2 {
     type Output = Vec2;
 
     fn mul(self, rhs: &Vec2) -> Self::Output {
-        Vec2::new(
-            self.0[0] * rhs.0[0] + self.0[1] * rhs.0[1],
-            self.0[2] * rhs.0[0] + self.0[3] * rhs.0[1],
-        )
+        Vec2(Simd::from_array([
+            (self.0.0 * rhs.0).reduce_sum(),
+            (self.0.1 * rhs.0).reduce_sum(),
+        ]))
     }
 }
 
-impl Mul<&Vec2> for &Transform2 {
+impl Mul<f64> for Vec2 {
     type Output = Vec2;
 
-    fn mul(self, rhs: &Vec2) -> Self::Output {
-        Vec2::new(
-            self.0[0] * rhs.0[0] + self.0[1] * rhs.0[1],
-            self.0[2] * rhs.0[0] + self.0[3] * rhs.0[1],
-        )
+    fn mul(self, rhs: f64) -> Self::Output {
+        Vec2(Simd::splat(rhs) * self.0)
     }
 }
 
-impl Mul for Transform2 {
-    type Output = Transform2;
+impl Mul<Vec2> for f64 {
+    type Output = Vec2;
 
-    fn mul(self, rhs: Self) -> Self::Output {
-        Self::new(
-            self.0[0] * rhs.0[0] + self.0[1] * rhs.0[2],
-            self.0[0] * rhs.0[1] + self.0[1] * rhs.0[3],
-            self.0[2] * rhs.0[0] + self.0[3] * rhs.0[2],
-            self.0[2] + rhs.0[1] + self.0[3] * rhs.0[3]
-        )
-    }
-}
-
-impl Mul for &Transform2 {
-    type Output = Transform2;
-
-    fn mul(self, rhs: Self) -> Self::Output {
-        Transform2::new(
-            self.0[0] * rhs.0[1] + self.0[1] * rhs.0[3],
-            self.0[2] * rhs.0[0] + self.0[3] * rhs.0[2],
-            self.0[2] + rhs.0[1] + self.0[3] * rhs.0[3],
-            self.0[0] * rhs.0[0] + self.0[1] * rhs.0[2],
-        )
+    fn mul(self, rhs: Vec2) -> Self::Output {
+        Vec2(Simd::splat(self) * rhs.0)
     }
 }
 
