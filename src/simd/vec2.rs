@@ -679,6 +679,50 @@ impl Mul<Vec2> for f64 {
     }
 }
 
+impl Mul<&Vec2> for f64 {
+    type Output = Vec2;
+
+    fn mul(self, rhs: &Vec2) -> Self::Output {
+        Vec2(Simd::splat(self) * rhs.0)
+    }
+}
+
+impl Mul for Transform2 {
+    type Output = Transform2;
+
+    fn mul(self, rhs: Self) -> Self::Output {
+        let b0x = simd_swizzle!(rhs.0.0, [0, 0]);
+        let b0y = simd_swizzle!(rhs.0.0, [1, 1]);
+
+        let c0 = self.0.0 * b0x + self.0.1 * b0y;
+
+        let b1x = simd_swizzle!(rhs.0.0, [0,0]);
+        let b1y = simd_swizzle!(rhs.0.1, [1, 1]);
+
+        let c1 = self.0.0 * b1x + self.0.1 * b1y;
+
+        Transform2((c0, c1))
+    }
+}
+
+impl Mul for &Transform2 {
+    type Output = Transform2;
+
+    fn mul(self, rhs: Self) -> Self::Output {
+        let b0x = simd_swizzle!(rhs.0.0, [0, 0]);
+        let b0y = simd_swizzle!(rhs.0.0, [1, 1]);
+
+        let c0 = self.0.0 * b0x + self.0.1 * b0y;
+
+        let b1x = simd_swizzle!(rhs.0.0, [0,0]);
+        let b1y = simd_swizzle!(rhs.0.1, [1, 1]);
+
+        let c1 = self.0.0 * b1x + self.0.1 * b1y;
+
+        Transform2((c0, c1))
+    }
+}
+
 impl Div<f64> for Vec2 {
     type Output = Vec2;
 
