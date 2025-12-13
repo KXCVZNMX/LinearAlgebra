@@ -4,7 +4,7 @@
 use std::ops::{Add, AddAssign, Div, DivAssign, Index, Mul, MulAssign, Neg, Sub, SubAssign};
 
 /// A 2-dimensional vector using double precision floating point numbers.
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 pub struct Vec2 {
     i: f64,
     j: f64,
@@ -23,7 +23,7 @@ pub struct Vec2 {
 /// let norm = (uv.i().powi(2) + uv.j().powi(2)).sqrt(); // √(i^2 + j^2)
 /// assert!((norm - 1.0).abs() <= f64::EPSILON);
 /// ```
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 pub struct UnitVec2 {
     i: f64,
     j: f64,
@@ -35,7 +35,7 @@ pub struct UnitVec2 {
 ///
 /// $$\begin{bmatrix} a & b \\\ c & d\end{bmatrix} $$
 
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 pub struct Transform2(((f64, f64), (f64, f64)));
 
 impl Vec2 {
