@@ -573,6 +573,11 @@ impl Vec2 {
         Transform2::reflect_y_neg_x() * self
     }
 
+    /// Dilates the vector from the x-axis by factor `a` and from the y-axis by factor `b`.
+    ///
+    /// The formula is:
+    ///
+    /// $$\begin{bmatrix}x' \\\ y'\end{bmatrix} = \begin{bmatrix} b & 0 \\\ 0 & a\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
     pub const fn dilate(&self, a: f64, b: f64) -> Vec2 {
         Transform2::dilate(a, b) * self
     }
