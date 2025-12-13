@@ -374,7 +374,7 @@ impl Transform2 {
     }
 
     #[inline]
-    pub const fn data(&self) -> f64x4 {
+    pub const fn data(&self) -> (f64x2, f64x2) {
         self.0
     }
 
