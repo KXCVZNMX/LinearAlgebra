@@ -663,6 +663,17 @@ impl Mul<&Vec2> for Transform2 {
     }
 }
 
+impl Mul<&Vec2> for &Transform2 {
+    type Output = Vec2;
+
+    fn mul(self, rhs: &Vec2) -> Self::Output {
+        Vec2(Simd::from_array([
+            (self.0.0 * rhs.0).reduce_sum(),
+            (self.0.1 * rhs.0).reduce_sum(),
+        ]))
+    }
+}
+
 impl Mul<f64> for Vec2 {
     type Output = Vec2;
 
