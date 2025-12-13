@@ -12,7 +12,7 @@ pub struct UnitVec2(f64x2);
 
 #[repr(transparent)]
 #[derive(Debug, Copy, Clone)]
-pub struct Transform2(f64x4);
+pub struct Transform2((f64x2, f64x2));
 
 impl Vec2 {
     #[inline]
