@@ -567,3 +567,9 @@ impl const DivAssign<f64> for Vec2 {
         *self = Self::new(self.i / rhs, self.j / rhs)
     }
 }
+
+impl const PartialEq for Vec2 {
+    fn eq(&self, other: &Self) -> bool {
+        self.i == other.i && self.j == other.j
+    }
+}
