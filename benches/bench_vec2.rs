@@ -1,7 +1,7 @@
 use criterion::{criterion_group, criterion_main, Criterion};
 use std::hint::black_box;
 use rand::Rng;
-use vec_n::scalar::vec2::*;
+use vec_n::simd::vec2::*;
 
 fn bench_vec2_construction(c: &mut Criterion) {
     let mut rng = rand::rng();
@@ -262,11 +262,11 @@ fn bench_comprehensive_scenario(c: &mut Criterion) {
 }
 
 criterion_group!(
-    name = bench_scalar_vec2;
+    name = bench_vec2;
     config = Criterion::default()
-        .sample_size(1000)
-        .warm_up_time(std::time::Duration::from_millis(500))
-        .measurement_time(std::time::Duration::from_secs(2));
+        .sample_size(2000)
+        .warm_up_time(std::time::Duration::from_millis(1000))
+        .measurement_time(std::time::Duration::from_secs(4));
     targets = 
         bench_vec2_construction,
         bench_vec2_properties,
@@ -279,4 +279,4 @@ criterion_group!(
         bench_comprehensive_scenario
 );
 
-criterion_main!(bench_scalar_vec2);
+criterion_main!(bench_vec2);
