@@ -1089,6 +1089,19 @@ impl const Mul for Transform2 {
     }
 }
 
+impl const Mul for &Transform2 {
+    type Output = Transform2;
+
+    fn mul(self, rhs: Self) -> Self::Output {
+        Transform2::new(
+            self[0] * rhs[0] + self[1] * rhs[2],
+            self[0] * rhs[1] + self[1] * rhs[3],
+            self[2] * rhs[0] + self[3] * rhs[2],
+            self[2] + rhs[1] + self[3] * rhs[3]
+        )
+    }
+}
+
 impl const Div<f64> for Vec2 {
     type Output = Vec2;
 
