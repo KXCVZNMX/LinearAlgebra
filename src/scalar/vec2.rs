@@ -14,7 +14,7 @@ pub struct Vec2 {
 ///
 /// # Invariants
 ///
-/// This struct promises the magnitude of the vector would be _1 ± `f64::EPSILON`_, unless initialised
+/// This struct promises the magnitude of the vector would be $1 \pm 10^{-12}$, unless initialised
 /// with `UnitVec2::new_unchecked()`.
 ///
 /// ```
