@@ -73,7 +73,7 @@ impl Vec2 {
     }
 
     pub fn angle(&self, rhs: &Vec2) -> Option<f64> {
-        let denom_sq = self.norm_sq() * rhs.norm_sq();
+        let denom_sq = (self.norm() * rhs.norm()).sqrt();
         if denom_sq == 0.0 {
             None
         } else {
