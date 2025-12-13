@@ -370,7 +370,7 @@ impl UnitVec2 {
 impl Transform2 {
     #[inline]
     pub const fn new(a1: f64, a2: f64, b1: f64, b2: f64) -> Self {
-        Self(Simd::from_array([a1, a2, b1, b2]))
+        Self((Simd::from_array([a1, a2]), Simd::from_array([b1, b2])))
     }
 
     #[inline]
