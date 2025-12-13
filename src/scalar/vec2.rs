@@ -581,7 +581,12 @@ impl Vec2 {
     pub const fn dilate(&self, a: f64, b: f64) -> Vec2 {
         Transform2::dilate(a, b) * self
     }
-    
+
+    /// Shears the vector parallel the x-axis by factor `c` and parallel the y-axis by factor `d`.
+    ///
+    /// The formula is:
+    ///
+    /// $$\begin{bmatrix}x' \\\ y'\end{bmatrix} = \begin{bmatrix} 1 & c \\\ d & 1\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
     pub const fn shear(&self, c: f64, d: f64) -> Vec2 {
         Transform2::shear(c, d) * self
     }
