@@ -581,6 +581,25 @@ impl Vec2 {
 }
 
 impl UnitVec2 {
+    /// Creates a new 2-dimensional unit vector.
+    ///
+    /// This function returns a `None` _if and only if_ the given values are both 0, since a
+    /// zero-vector does not have a unit vector.
+    ///
+    /// This function clamps the values of $i$ and $j$ down to form a unit vector by the formula:
+    ///
+    /// $$ \hat a = \frac{\vec a}{\|\| \vec a \|\|} $$
+    ///
+    /// If you know for certain that your values should produce a unit vector, consider using the
+    /// `UnitVec2::new_unchecked()` function for possible compile time evaluations.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::{UnitVec2, Vec2};
+    /// let uv = UnitVec2::new(2.0, 0.0).unwrap();
+    /// assert_eq!(uv, Vec2::new(1.0, 0.0));
+    /// ```
     pub fn new(i: f64, j: f64) -> Option<Self> {
         if i == 0.0 && j == 0.0 {
             None
@@ -593,26 +612,76 @@ impl UnitVec2 {
         }
     }
 
+    /// Creates a new _unchecked_ 2-dimensional unit vector.
+    ///
+    /// Use this function at your own risks, as it does not check for the validity of the unit
+    /// vector, and might break other functions.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::UnitVec2;
+    /// let uv = UnitVec2::new_unchecked(1.0, 0.0);
+    /// assert_eq!(uv.i(), 1.0);
+    /// assert_eq!(uv.j(), 0.0);
+    /// ```
     pub const fn new_unchecked(i: f64, j: f64) -> Self {
         Self { i, j }
     }
 
+    /// Returns the _i_-component of the vector.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::UnitVec2;
+    /// let v = UnitVec2::new(10.0, 0.0).unwrap();
+    /// assert_eq!(v.i(), 1.0);
+    /// ```
     pub const fn i(&self) -> f64 {
         self.i
     }
 
+    /// Returns the _i_-component of the vector.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::UnitVec2;
+    /// let v = UnitVec2::new(0.0, 10.0).unwrap();
+    /// assert_eq!(v.j(), 1.0);
+    /// ```
     pub const fn j(&self) -> f64 {
         self.j
     }
 
+    /// Creates a new unit vector $\begin{bmatrix}1 & 0\end{bmatrix}$.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::UnitVec2;
+    /// let v = UnitVec2::unit_i();
+    /// assert_eq!(v.i(), 1.0);
+    /// ```
     pub const fn unit_i() -> Self {
         Self::new_unchecked(1.0, 0.0)
     }
 
+    /// Creates a new unit vector $\begin{bmatrix}0 & 1\end{bmatrix}$.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::UnitVec2;
+    /// let v = UnitVec2::unit_j();
+    /// assert_eq!(v.j(), 1.0);
+    /// ```
     pub const fn unit_j() -> Self {
         Self::new_unchecked(0.0, 1.0)
     }
 
+    /// Returns a `Vec2` that is the current `UnitVec2`.
     pub const fn as_vec2(&self) -> Vec2 {
         Vec2::new(self.i, self.j)
     }
