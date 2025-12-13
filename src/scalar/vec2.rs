@@ -375,7 +375,8 @@ impl Vec2 {
         if norm_sq == 0.0 {
             None
         } else {
-            Some((self.dot(rhs) / norm_sq) * rhs)
+            let a_dot_b_div_n_sq = self.dot(rhs) / norm_sq;
+            Some(Vec2::new(a_dot_b_div_n_sq * rhs.i, a_dot_b_div_n_sq * rhs.j))
         }
     }
 
