@@ -62,7 +62,7 @@ impl Vec2 {
     
     #[inline]
     pub fn dot(&self, rhs: &Vec2) -> f64 {
-        self.0[0] * rhs.0[0] + self.0[1] * rhs.0[1]
+        (self.0 * rhs.0).reduce_sum()
     }
     
     #[inline]
