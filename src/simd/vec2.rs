@@ -112,7 +112,7 @@ impl Vec2 {
     }
     
     pub fn lerp(&self, rhs: &Vec2, t: f64) -> Vec2 {
-        (1.0 - t) * self + t * rhs
+        Vec2(Simd::splat(1.0 - t) * self.0 + Simd::splat(t) * rhs.0)
     }
 
     /// Rotates the vector around the origin by `th` (in radians) counterclockwise.
