@@ -450,7 +450,7 @@ impl Vec2 {
     /// # use crate::vec_n::scalar::vec2::Vec2;
     /// # use std::f64::consts::PI;
     /// let v = Vec2::new(1.0, 0.0);
-    /// let v_rotated = v.rot(&(PI / 2.0));
+    /// let v_rotated = v.rot(PI / 2.0);
     /// let v_rotated_control = Vec2::new(0.0, 1.0);
     /// assert!((v_rotated.i() - v_rotated_control.i()).abs() <= f64::EPSILON);
     /// assert!((v_rotated.j() - v_rotated_control.j()).abs() <= f64::EPSILON);
