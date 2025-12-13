@@ -1,21 +1,21 @@
 //! This module provides a 2-dimensional vector named `Vec2` and its helper structs `UnitVec2`
-//! and `Transform2`
+//! and `Transform2`.
 
-use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
+use std::ops::{Add, AddAssign, Div, DivAssign, Index, Mul, MulAssign, Neg, Sub, SubAssign};
 
-/// A 2-dimensional vector using single precision floating point numbers
+/// A 2-dimensional vector using double precision floating point numbers.
 #[derive(Debug)]
 pub struct Vec2 {
     i: f64,
     j: f64,
 }
 
-/// A 2-dimensional _unit_ vector using single precision floating point numbers
+/// A 2-dimensional _unit_ vector using double precision floating point numbers.
 ///
 /// # Invariants
 ///
 /// This struct promises the magnitude of the vector would be _1 ± `f64::EPSILON`_, unless initialised
-/// with `UnitVec2::new_unchecked()`
+/// with `UnitVec2::new_unchecked()`.
 ///
 /// ```
 /// # use crate::vec_n::scalar::vec2::UnitVec2;
@@ -29,19 +29,17 @@ pub struct UnitVec2 {
     j: f64,
 }
 
-/// A 2x2 transformation matrix consisting of a 4 single precision floating
-/// point numbers
+/// A 2x2 transformation matrix consisting of a 4 double precision floating
+/// point numbers.
+/// This is an example of a 2x2 matrix:
 ///
-/// # Layout
-///
-/// (a1, a2)
-///
-/// (b1, b2)
+/// $$\begin{bmatrix} a & b \\\ c & d\end{bmatrix} $$
+
 #[derive(Debug)]
 pub struct Transform2(((f64, f64), (f64, f64)));
 
 impl Vec2 {
-    /// Creates a new 2-dimensional vector
+    /// Creates a new 2-dimensional vector.
     ///
     /// # Example
     ///
@@ -55,7 +53,7 @@ impl Vec2 {
         Self { i, j }
     }
 
-    /// Creates a new 2-dimensional vector of 0 magnitude
+    /// Creates a new 2-dimensional vector of 0 magnitude.
     ///
     /// # Example
     ///
@@ -70,7 +68,7 @@ impl Vec2 {
         Self { i: 0.0, j: 0.0 }
     }
 
-    /// Creates a new 2-dimensional vector of which both components are of magnitude 1
+    /// Creates a new 2-dimensional vector of which both components are of magnitude 1.
     ///
     /// # Example
     ///
@@ -85,7 +83,7 @@ impl Vec2 {
         Self { i: 1.0, j: 1.0 }
     }
 
-    /// Returns the _i_-component of the vector
+    /// Returns the _i_-component of the vector.
     ///
     /// # Example
     ///
@@ -98,7 +96,7 @@ impl Vec2 {
         self.i
     }
 
-    /// Returns the _j_-component of the vector
+    /// Returns the _j_-component of the vector.
     ///
     /// # Example
     ///
@@ -111,36 +109,172 @@ impl Vec2 {
         self.j
     }
 
-    /// Returns the magnitude of the vector
+    /// Returns the magnitude of the vector.
     /// 
-    /// This value should always be greater or equal to 0
+    /// The return value should always be greater or equal to 0 unless errors due to floating point
+    /// arithmetics.
+    ///
+    /// The magnitude is found with:
+    ///
+    /// $$\|\| \vec a \|\| = \sqrt{a_i^2 + a_j^2} $$
     /// 
     /// # Example
     /// 
     /// ```
     /// # use crate::vec_n::scalar::vec2::Vec2;
-    /// let v = Vec2::new(1.0, 1.0)
+    /// let v = Vec2::new(1.0, 1.0);
+    /// let norm = v.norm();
+    /// assert!((norm - 2.0_f64.sqrt()).abs() <= f64::EPSILON)
     /// ```
     pub fn norm(&self) -> f64 {
         f64::sqrt(self.i.mul_add(self.i, self.j * self.j))
     }
 
+    /// Returns the magnitude of the vector squared.
+    ///
+    /// This function should be used when comparing two vectors or other operations that does not
+    /// require the actual magnitude of the vector. This is because this function can be evaluated
+    /// at constant time and does not require the square root function, hence making it a low cost
+    /// function.
+    ///
+    /// $$\|\| \vec a \|\|^2 = a_i^2 + a_j^2 $$
+    ///
+    /// The return value should always be greater or equal to 0 unless errors due to floating point
+    /// arithmetics.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::new(1.0, 1.0);
+    /// let norm_sq = v.norm_sq();
+    /// assert!((norm_sq - 2.0_f64).abs() <= f64::EPSILON)
+    /// ```
     pub const fn norm_sq(&self) -> f64 {
         self.i * self.i + self.j * self.j
     }
 
+    /// Returns an `Option<UnitVec2>` that is the unit-vector of the input vector,
+    ///
+    /// This function would return a `None` _if and only if_ the input vector is a _zero-vector_
+    /// (where both _i_ and _j_ components are 0).
+    ///
+    /// The errors in the function stems from the division, as the unit vector is found by:
+    ///
+    /// $$\hat a = \frac{\vec a}{\|\| \vec a \|\|} $$
+    ///
+    /// A unit vector is a vector which has a magnitude of 1, and is in the direction of the
+    /// original vector. Precision is kept with in an epsilon.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::{Vec2, UnitVec2};
+    /// let v = Vec2::new(10.0, 14.0);
+    /// let norm_v = v.norm();
+    /// let uv = v.unit_v().unwrap();
+    /// let (i, j) = (v.i() / norm_v, v.j() / norm_v); // normalised i and j magnitudes
+    ///
+    /// assert!((uv.i() - i).abs() <= f64::EPSILON);
+    /// assert!((uv.j() - j).abs() <= f64::EPSILON);
+    ///
+    /// let zv = Vec2::zero();
+    /// let u_zv = zv.unit_v();
+    ///
+    /// assert!(u_zv.is_none());
+    /// ```
     pub fn unit_v(&self) -> Option<UnitVec2> {
         UnitVec2::new(self.i, self.j)
     }
 
+    /// Returns an `UnitVec2` that is the unit-vector of the input vector,
+    ///
+    /// A unit vector is a vector which has a magnitude of 1, and is in the direction of the
+    /// original vector. Precision is kept with in an epsilon.
+    ///
+    /// This function, unlike `Vec::unit_v()`, does not check your inputs and enforce the rules for
+    /// a standard unit vector. Use this _if and only if_ you are certain that the input values would
+    /// result in a vector of unit length.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::{Vec2, UnitVec2};
+    /// let v = Vec2::new(1.0, 0.0);
+    /// let uv = v.unit_v_unchecked();
+    /// assert_eq!(v.i(), uv.i());
+    /// assert_eq!(v.j(), uv.j());
+    /// ```
+    pub fn unit_v_unchecked(&self) -> UnitVec2 {
+        UnitVec2::new_unchecked(self.i, self.j)
+    }
+
+    /// Returns the dot-product of two vectors,
+    ///
+    /// A dot-product is a scalar quantity, which represents how aligned two vectors are. When the
+    /// two vectors are perpendicular, the dot-product of them would be 0, since it is completely
+    /// unaligned; when it is pointing in the same direction, it would be positive and vice versa.
+    /// The order of which dot product is applied does not matter:
+    ///
+    /// $$a \cdot b = b \cdot a $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v1 = Vec2::new(0.0, 1.0);
+    /// let v2 = Vec2::new(1.0, 0.0);
+    /// assert_eq!(v1.dot(&v2), 0.0);
+    ///
+    /// let v3 = Vec2::one();
+    /// assert_eq!(v3.dot(&v1), 1.0);
+    /// ```
     pub const fn dot(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.i + self.j * rhs.j
     }
 
+    /// Returns the cross-product of two vectors.
+    ///
+    /// A cross product for 2D-vectors are not the same as usual ones. It is done by assuming the
+    /// vectors to be a 3D-vector with a k-component of 0.
+    ///
+    /// The absolute value of this cross product represents the area of the parallelogram spanning
+    /// the two vectors.
+    ///
+    /// The order of application matters, as:
+    ///
+    /// $$\vec a \times \vec b = -(\vec b \times \vec a) $$
     pub const fn cross(&self, rhs: &Vec2) -> f64 {
         self.i * rhs.j - self.j * rhs.i
     }
 
+    /// Returns the angle between two vectors in radians, in the range of [0, π].
+    ///
+    /// The function would return `None` _if and only if_ either one of the vector is a zero-vector,
+    /// as it would be undefined by the formula:
+    ///
+    /// $$arccos(\frac{\vec a \cdot \vec b}{\|\| \vec a \|\| \ \|\| \vec b \|\|}) $$
+    ///
+    /// This function is derived from the property that:
+    ///
+    /// $$\vec a \cdot \vec b = \|\| \vec a \|\| \  \|\| \vec b \|\| \  cos(\theta) $$
+    ///
+    /// We can rearrange to obtain the formula above.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use std::f64::consts::PI;
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v1 = Vec2::new(1.0, 0.0);
+    /// let v2 = Vec2::one();
+    /// let angle = v1.angle(&v2).unwrap();
+    /// assert!((angle - PI / 4.0).abs() <= f64::EPSILON);
+    ///
+    /// let zv = Vec2::zero();
+    /// let undefined_angle = v1.angle(&zv);
+    /// assert!(undefined_angle.is_none())
+    /// ```
     pub fn angle(&self, rhs: &Vec2) -> Option<f64> {
         let denom_sq = self.norm_sq() * rhs.norm_sq();
         if denom_sq == 0.0 {
@@ -152,6 +286,33 @@ impl Vec2 {
         }
     }
 
+    /// Returns the scalar projection of the vector onto another vector.
+    ///
+    /// The function would return a `None` _if and only if_ the rhs vector is a zero-vector, since
+    /// it would be undefined due to the formula been:
+    ///
+    /// $$comp_b(\vec a) = \frac{\vec a \cdot \vec b}{\|\| \vec b \|\|} $$
+    ///
+    /// The scalar projection is the magnitude of which vector $\vec a $ projects onto vector
+    /// $\vec b$.
+    ///
+    /// If the function returns zero, it means the two vectors are perpendicular; if the function
+    /// returns a positive value, it means vector $\vec a $ is pointing somewhat in the direction
+    /// of $\vec b $, and vice versa.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v1 = Vec2::one();
+    /// let v2 = Vec2::new(2.0, 0.0);
+    /// let s_proj = v1.scalar_proj(&v2).unwrap();
+    /// assert!((s_proj - 1.0).abs() <= f64::EPSILON);
+    ///
+    /// let zv = Vec2::zero();
+    /// let undefined_s_proj = v1.scalar_proj(&zv);
+    /// assert!(undefined_s_proj.is_none());
+    /// ```
     pub fn scalar_proj(&self, rhs: &Vec2) -> Option<f64> {
         let norm_sq = rhs.norm_sq();
         if norm_sq == 0.0 {
@@ -161,6 +322,49 @@ impl Vec2 {
         }
     }
 
+    /// Returns the vector projection of the vector onto another vector
+    ///
+    /// This function would return `None` _if and only if_ the rhs vector is a zero-vector, as it
+    /// would be undefined due to the formula been:
+    ///
+    /// $$proj_b(\vec a) = (\frac{\vec a \cdot \vec b}{\ \|\| \vec b \|\|^2}) \cdot \vec b $$
+    ///
+    /// The vector projection returns a vector $\vec a $ with the direction of vector $\vec b $, with
+    /// the magnitude of which vector $\vec a $ projects onto vector $\vec b $
+    ///
+    /// A vector projection results in a new vector which is a factor of the vector it projected
+    /// onto, i.e.:
+    ///
+    /// $$k \cdot proj_b(\vec a) = \vec b $$
+    ///
+    /// The vector projection could be visualised as such. Imagine component $\vec a $ as a
+    /// combination of its horizontal component $\underset{\sim}{u} $ and vertical component
+    /// $\underset{\sim}{w} $, where $\vec b $ is viewed as horizontal. This makes
+    /// $\vec a = \underset{\sim}{u} + \underset{\sim}{w} $. Since $\underset{\sim}{u} $
+    /// is parallel with $\vec b $, it means it is exactly the vector resolute (projection) of
+    /// $\vec a $ onto $\vec b $.
+    ///
+    /// $$\vec a = \underset{\sim}{u} + \underset{\sim}{w} \.\ \  \text{where} \  \underset{\sim}{u} \cdot \underset{\sim}{w} = 0 $$
+    ///
+    /// $$\because \underset{\sim}{u} = proj_b(\vec a) $$
+    ///
+    /// $$\therefore \vec a = proj_b(\vec a) + \underset{\sim}{w} $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v1 = Vec2::one();
+    /// let v2 = Vec2::new(2.0, 0.0);
+    /// let v3 = Vec2::new(1.0, 0.0);
+    /// let v_v1_proj_v2 = v1.vector_proj(&v2).unwrap();
+    /// assert!((v_v1_proj_v2.i() - 1.0).abs() <= f64::EPSILON);
+    /// assert!(v_v1_proj_v2.j().abs() <= f64::EPSILON);
+    ///
+    /// let zv = Vec2::zero();
+    /// let undefined_v_proj = v1.vector_proj(&zv);
+    /// assert!(undefined_v_proj.is_none());
+    /// ```
     pub const fn vector_proj(&self, rhs: &Vec2) -> Option<Vec2> {
         let norm_sq = rhs.norm_sq();
         if norm_sq == 0.0 {
@@ -170,6 +374,26 @@ impl Vec2 {
         }
     }
 
+    /// Returns the vector rejection of the vector onto another vector.
+    ///
+    /// This function returns `None` _if and only if_ either two vectors are a zero-vector, as it
+    /// is given by function:
+    ///
+    /// $$rej_b(\vec a) = \vec a - proj_b(\vec a), \  \text{where} \  proj_b(\vec a) \  \text{equals}: $$
+    ///
+    /// $$proj_b(\vec a) = (\frac{\vec a \cdot \vec b}{\ \|\| \vec b \|\|^2}) \cdot \vec b $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// # fn foo() {
+    /// let v1 = Vec2::one();
+    /// let v2 = Vec2::new(2.0, 1.0);
+    /// let v_rej = v1.reject(&v2).unwrap();
+    /// assert_eq!(v_rej, &v1 - &v1.vector_proj(&v2).unwrap());
+    /// # }
+    /// ```
     pub const fn reject(&self, rhs: &Vec2) -> Option<Vec2> {
         if let Some(v_proj) = self.vector_proj(rhs) {
             Some(self - &v_proj)
@@ -178,10 +402,59 @@ impl Vec2 {
         }
     }
 
+    /// Returns the linearly interpolated vector between `self` and another `Vec2` by a factor `t`.
+    ///
+    /// This function performs a linear _interpolation_ on the vector by factor `t` when
+    /// $t \in [0, 1] $, and performs a linear _extrapolation_ on the vector by factor `t` when
+    /// $t \notin [0, 1] $
+    ///
+    /// if `t` is positive, it is going in the direction of the `rhs` vector and vice versa. Other
+    /// properties include:
+    ///
+    /// $$lerp(\vec a, \vec b, 0) = \vec a $$
+    ///
+    /// $$lerp(\vec a, \vec b, 1) = \vec b $$
+    ///
+    /// $$lerp(\vec a, \vec b, -1) = - \vec b $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let a = Vec2::zero();
+    /// let b = Vec2::new(2.0, 0.0);
+    /// assert_eq!(a.lerp(&b, 0.5), Vec2::new(1.0, 0.0));
+    /// assert_eq!(a.lerp(&b, 0.0), a);
+    /// assert_eq!(a.lerp(&b, 1.0), b);
+    /// assert_eq!(a.lerp(&b, -1.0), -b);
+    /// ```
     pub const fn lerp(&self, rhs: &Vec2, t: f64) -> Vec2 {
         (1.0 - t) * self + t * rhs
     }
 
+    /// Rotates the vector around the origin by `th` (in radians) counterclockwise.
+    ///
+    /// This function applies a rotation transformation matrix onto the vector as such:
+    ///
+    /// $$\begin{bmatrix} x' \\\ y'\end{bmatrix} = \begin{bmatrix} cos(\theta) & -sin(\theta) \\\ sin(\theta) & cos(\theta)\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
+    ///
+    /// If you are rotating by special angles
+    /// (i.e. $\frac{\pi}{6}, \frac{\pi}{4}, \frac{\pi}{3}, \frac{\pi}{2},$ etc.), you can use the
+    /// given functions below of `Vec2::rot30`, `Vec2::rot45`, `Vec2::rot60`, etc. for faster speeds,
+    /// better accuracy and precision, since it only uses square roots, rather than trigonometric
+    /// functions.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// # use std::f64::consts::PI;
+    /// let v = Vec2::new(1.0, 0.0);
+    /// let v_rotated = v.rot(&(PI / 2.0));
+    /// let v_rot90 = Vec2::new(0.0, 1.0);
+    /// assert!((v_rotated.i() - v_rot90.i()).abs() <= f64::EPSILON);
+    /// assert!((v_rotated.j() - v_rot90.j()).abs() <= f64::EPSILON);
+    /// ```
     pub fn rot(&self, th: &f64) -> Vec2 {
         Transform2::rot(th) * self
     }
