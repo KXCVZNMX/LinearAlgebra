@@ -455,7 +455,7 @@ impl Vec2 {
     /// assert!((v_rotated.i() - v_rot90.i()).abs() <= f64::EPSILON);
     /// assert!((v_rotated.j() - v_rot90.j()).abs() <= f64::EPSILON);
     /// ```
-    pub fn rot(&self, th: &f64) -> Vec2 {
+    pub fn rot(&self, th: f64) -> Vec2 {
         Transform2::rot(th) * self
     }
 
@@ -519,7 +519,7 @@ impl Vec2 {
         Transform2::rot330() * self
     }
 
-    pub fn reflect(&self, th: &f64) -> Vec2 {
+    pub fn reflect(&self, th: f64) -> Vec2 {
         Transform2::reflect(th) * self
     }
 
@@ -585,7 +585,7 @@ impl Transform2 {
         }
     }
 
-    pub fn rot(th: &f64) -> Self {
+    pub fn rot(th: f64) -> Self {
         let cos_th = th.cos();
         let sin_th = th.sin();
         Self::new(cos_th, -sin_th, sin_th, cos_th)
@@ -674,7 +674,7 @@ impl Transform2 {
         Self::new(cos_330, -sin_330, sin_330, cos_330)
     }
 
-    pub fn reflect(th: &f64) -> Self {
+    pub fn reflect(th: f64) -> Self {
         let cos_2th = (th * 2.0).cos();
         let sin_2th = (th * 2.0).sin();
         Self::new(cos_2th, sin_2th, sin_2th, -cos_2th)
