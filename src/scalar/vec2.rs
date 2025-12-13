@@ -136,9 +136,6 @@ impl Vec2 {
     ///
     /// $$\|\| \vec a \|\|^2 = a_i^2 + a_j^2 $$
     ///
-    /// The return value should always be greater or equal to 0 unless errors due to floating point
-    /// arithmetics.
-    ///
     /// # Example
     ///
     /// ```
