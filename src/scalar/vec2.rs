@@ -598,6 +598,17 @@ impl Vec2 {
     /// The formula is:
     ///
     /// $$\begin{bmatrix}x' \\\ y'\end{bmatrix} = \begin{bmatrix} 1 & c \\\ d & 1\end{bmatrix} \begin{bmatrix} x \\\ y\end{bmatrix} $$
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use crate::vec_n::scalar::vec2::Vec2;
+    /// let v = Vec2::one();
+    ///
+    /// assert_eq!(v.shear(1.0, 0.0), Vec2::new(2.0, 1.0));
+    /// assert_eq!(v.shear(0.0, 1.0), Vec2::new(1.0, 2.0));
+    /// assert_eq!(v.shear(1.0, 1.0), Vec2::new(2.0, 2.0));
+    /// ```
     pub const fn shear(&self, c: f64, d: f64) -> Vec2 {
         Transform2::shear(c, d) * self
     }
